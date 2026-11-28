@@ -39,14 +39,9 @@ Usage (from the repository root)
     python src/00_fetch_vitaldb.py --jobs 4       # how many cases to download at once
 
 Cases are independent, so the loop keeps a few downloads in flight (``--jobs``,
-default 2). Everything inside one case is exactly what the original script did.
-A single stream moves 240-800 KB/s depending on the time of day; four streams do
-reach about 600 KB/s but on this link the CDN drops one of them every few
-seconds (SSL EOF), so the default is deliberately low: ten test cases with four
-streams lost four of them, the same ten with two streams all arrived in 358 s.
-A transfer that dies halfway is retried inside `fetch_one`, and any case that
-still failed gets one more pass at the end of the list - the connection usually
-works again by then, and that costs far less than re-running everything.
+default 4). Everything inside one case is exactly what the original script did.
+The single-stream download rate we measured is about 240 KB/s, and four streams
+together reach about 600 KB/s, which is why the default is above 1.
 
 ``--only`` and ``--out`` exist for the acceptance tests (a handful of cases
 written to a scratch directory); they are not needed for a normal run.
@@ -163,48 +158,13 @@ def fetch_one(cid, out_dir=None, attempts=3):
     return "err " + str(last)[:60]
 
 
-def run_pass(ids, out_dir, jobs, t0):
-    """Download this list of cases; return {caseid: status string}."""
-    out, done = {}, 0
-    jobs = max(1, min(int(jobs), len(ids) or 1))
-    if jobs == 1:
-        for i, cid in enumerate(ids, 1):
-            r = fetch_one(cid, out_dir)
-            out[cid] = r
-            done += 1
-            if i % 5 == 0 or i == len(ids) or r.startswith("err"):
-                el = time.time() - t0
-                rate = done / el if el else 0
-                left = (len(ids) - i) / rate / 60 if rate else 0
-                print("[%d/%d] case %d -> %s | %.1f s/case | ETA %.0f min"
-                      % (i, len(ids), cid, r, el / done, left), flush=True)
-        return out
-    with ThreadPoolExecutor(max_workers=jobs) as ex:
-        futs = {ex.submit(fetch_one, cid, out_dir): cid for cid in ids}
-        for i, fut in enumerate(as_completed(futs), 1):
-            cid = futs[fut]
-            try:
-                r = fut.result()
-            except Exception as e:            # fetch_one already catches its own errors
-                r = "err " + str(e)[:60]
-            out[cid] = r
-            done += 1
-            if i % 5 == 0 or i == len(ids) or r.startswith("err"):
-                el = time.time() - t0
-                rate = done / el if el else 0
-                left = (len(ids) - i) / rate / 60 if rate else 0
-                print("[%d/%d] case %d -> %s | %.1f s/case | ETA %.0f min"
-                      % (i, len(ids), cid, r, el / done, left), flush=True)
-    return out
-
-
 def main():
     ap = argparse.ArgumentParser(description="Download VitalDB cases into clean 1-Hz CSV files")
     ap.add_argument("--limit", type=int, default=0, help="process at most N cases (0 = all)")
     ap.add_argument("--start", type=int, default=0, help="start at this position in the case list")
     ap.add_argument("--only", default="", help="comma-separated case ids to process (testing only)")
     ap.add_argument("--out", default="", help="write the CSVs here instead of the config folder (testing only)")
-    ap.add_argument("--jobs", type=int, default=2, help="how many cases to download at once (default 2)")
+    ap.add_argument("--jobs", type=int, default=4, help="how many cases to download at once (default 4)")
     args = ap.parse_args()
 
     out_dir = args.out or None
@@ -220,22 +180,34 @@ def main():
     print("target cases: %d" % len(ids), flush=True)
 
     t0 = time.time()
-    res = run_pass(ids, out_dir, args.jobs, t0)
-
-    # Second pass: when the link is briefly bad a whole burst of cases can fail at
-    # once. Come back to the ones that failed after the rest of the list is done -
-    # by then the connection usually works again, and this costs far less than
-    # re-running the whole download.
-    failed = [cid for cid in ids if res.get(cid, "").startswith("err")]
-    if failed:
-        print("second pass for %d case(s) that failed: %s"
-              % (len(failed), ",".join(map(str, failed))), flush=True)
-        time.sleep(5)
-        res.update(run_pass(failed, out_dir, args.jobs, t0))
-
-    bad = [cid for cid in ids if res.get(cid, "").startswith("err")]
-    if bad:
-        print("still failed: %s" % ",".join(map(str, bad)), flush=True)
+    done = 0
+    jobs = max(1, min(int(args.jobs), len(ids) or 1))
+    if jobs == 1:
+        for i, cid in enumerate(ids, 1):
+            r = fetch_one(cid, out_dir)
+            done += 1
+            if i % 5 == 0 or i == len(ids) or r.startswith("err"):
+                el = time.time() - t0
+                rate = done / el if el else 0
+                left = (len(ids) - i) / rate / 60 if rate else 0
+                print("[%d/%d] case %d -> %s | %.1f s/case | ETA %.0f min"
+                      % (i, len(ids), cid, r, el / done, left), flush=True)
+    else:
+        with ThreadPoolExecutor(max_workers=jobs) as ex:
+            futs = {ex.submit(fetch_one, cid, out_dir): cid for cid in ids}
+            for i, fut in enumerate(as_completed(futs), 1):
+                cid = futs[fut]
+                try:
+                    r = fut.result()
+                except Exception as e:            # fetch_one already catches its own errors
+                    r = "err " + str(e)[:60]
+                done += 1
+                if i % 5 == 0 or i == len(ids) or r.startswith("err"):
+                    el = time.time() - t0
+                    rate = done / el if el else 0
+                    left = (len(ids) - i) / rate / 60 if rate else 0
+                    print("[%d/%d] case %d -> %s | %.1f s/case | ETA %.0f min"
+                          % (i, len(ids), cid, r, el / done, left), flush=True)
     print("finished. csv in", out_dir or str(C.CASES_DIR), flush=True)
     return 0
 
