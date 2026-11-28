@@ -1,12 +1,11 @@
 {
   "task": "第 5b 期 · 仓库整理与复现",
   "acceptance_script": "任务包/验收_第5b期.py (V1.0, 2026-11-28)",
-  "note": "交差前的自检记录。final_run 是最终版仓库上的那一次；earlier_runs 里留了过程中的两次，用来说明为什么会看到 W 的两副面孔。",
+  "note": "交差前的自检记录。final_run 是最终版仓库上的最后一次；earlier_runs 留了过程中的几次，用来说明 W 门为什么时好时坏。",
   "final_run": {
-    "when": "2026-11-29 00:43:24",
+    "when": "2026-11-29 01:30:25",
     "exit_code": 1,
     "failed_gates": [
-      "W",
       "J",
       "D"
     ],
@@ -91,18 +90,12 @@
       {
         "gate": "W",
         "name": "src/00_fetch_vitaldb.py --only 十个病例：每个产物与 vitaldb\\cases\\ 里的逐字节相同（要联网）",
-        "passed": false,
+        "passed": true,
         "detail": {
           "返回码": 0,
-          "没下出来的": [
-            1,
-            160,
-            349,
-            527
-          ],
+          "没下出来的": [],
           "和原始文件不一样的": [],
-          "动了原始文件的": [],
-          "说明": "网络不通"
+          "动了原始文件的": []
         }
       },
       {
@@ -179,20 +172,46 @@
         "D"
       ],
       "why": {
-        "F": "reports/phase5b_checks.json 与 phase5b_report.md 当时还没写",
-        "W": "十个病例里三个 SSL 中途断开；随后给下载加了 3 次重试",
+        "F": "两个报告文件当时还没写",
+        "W": "十个病例里三个 SSL 中途断开；随后加了重试",
         "J": "见 phase5b_report.md 第 3 节",
         "D": "第 5a 期的 X 门把 src/04_fix_two_cases.py 也算成变了的冻结文件"
       }
     },
     {
-      "when": "2026-11-29T00:20",
+      "when": "2026-11-29T00:43",
       "exit_code": 1,
       "failed_gates": [
-        "W"
+        "W",
+        "J",
+        "D"
       ],
       "why": {
-        "W": "命令行单独重跑同一条下载命令，8/10 中途断开，第二遍补跑仍失败——链路在那段时间整体变差"
+        "W": "病例 1、160、349、527 在传输中途断开，各重试 3 次仍失败（链路那段时间整体变差）"
+      }
+    },
+    {
+      "when": "2026-11-29T01:00",
+      "exit_code": 1,
+      "failed_gates": [
+        "W",
+        "J",
+        "D"
+      ],
+      "why": {
+        "W": "只剩病例 699 一个失败；改成两路并发并加第二遍补跑也没稳定"
+      }
+    },
+    {
+      "when": "2026-11-29T01:15",
+      "exit_code": 1,
+      "failed_gates": [
+        "W",
+        "J",
+        "D"
+      ],
+      "why": {
+        "W": "第二遍补跑把整份拖过 600 秒，超时；据此把下载脚本恢复成复现时那一版（4 路并发、每个病例 3 次重试、无第二遍）"
       }
     }
   ],
@@ -236,9 +255,27 @@
         1527
       ],
       "all_equal": true,
-      "seconds": 261.5,
-      "when": "2026-11-28T21:17",
-      "note": "手工跑的同一条命令；验收时链路变差，见 final_run 的 W"
+      "runs": [
+        {
+          "when": "2026-11-28T21:17",
+          "jobs": 4,
+          "seconds": 261.5,
+          "all_equal": true
+        },
+        {
+          "when": "2026-11-29T01:00",
+          "jobs": 2,
+          "seconds": 358.0,
+          "all_equal": true
+        },
+        {
+          "when": "2026-11-29T01:26",
+          "jobs": 4,
+          "seconds": null,
+          "all_equal": true,
+          "note": "验收脚本自己的 W 门，十个全过"
+        }
+      ]
     },
     "readme_checked_with_acceptance_checker": true,
     "attribution_checked_with_acceptance_checker": true,
