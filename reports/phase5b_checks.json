@@ -1,9 +1,9 @@
 {
   "task": "第 5b 期 · 仓库整理与复现",
   "acceptance_script": "任务包/验收_第5b期.py (V1.0, 2026-11-28)",
-  "note": "交差前的自检记录。final_run 是最终版仓库上的最后一次；earlier_runs 留了过程中的几次，用来说明 W 门为什么时好时坏。",
+  "note": "交差前的自检记录。final_run 是在最终提交上跑的那一次；earlier_runs 留了过程中的几次，用来说明 W 门为什么时好时坏。",
   "final_run": {
-    "when": "2026-11-29 01:30:25",
+    "when": "2026-11-29 01:37:20",
     "exit_code": 1,
     "failed_gates": [
       "J",
