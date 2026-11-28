@@ -302,6 +302,11 @@ def step_test_record():
 
 def step_wrapup():
     t0 = time.time()
+    # Refresh the index first: on Windows a file can keep identical content but get
+    # a new timestamp, and without this `git status` sometimes reports it as
+    # modified even though `git diff` shows nothing. --refresh re-hashes such files
+    # and only keeps the ones whose content really changed.
+    git("update-index", "--refresh")
     rc, out, err = git("status", "--porcelain")
     entries = porcelain_paths(out)
     dirty = [p for s, p in entries if s != "??"]
