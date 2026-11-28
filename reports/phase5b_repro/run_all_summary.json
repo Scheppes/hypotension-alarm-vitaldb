@@ -1,0 +1,108 @@
+{
+  "finished_at": "2026-11-28T22:16:19",
+  "repo": "C:\\Users\\WANG\\AppData\\Local\\Temp\\repro5b\\repo",
+  "python": "3.13.14",
+  "executable": "C:\\Users\\WANG\\AppData\\Local\\Temp\\repro5b\\.venv\\Scripts\\python.exe",
+  "steps": [
+    {
+      "name": "00_fetch_vitaldb",
+      "returncode": 0,
+      "seconds": 2.6
+    },
+    {
+      "name": "00b_event_summary",
+      "returncode": 0,
+      "seconds": 73.2
+    },
+    {
+      "name": "01_split_patients",
+      "returncode": 0,
+      "seconds": 2.3
+    },
+    {
+      "name": "02_build_features",
+      "returncode": 0,
+      "seconds": 201.9
+    },
+    {
+      "name": "03_check_phase1",
+      "returncode": 0,
+      "seconds": 37.9
+    },
+    {
+      "name": "04_fix_two_cases",
+      "returncode": 0,
+      "seconds": 1.4
+    },
+    {
+      "name": "05_alarm_sim --selftest",
+      "returncode": 0,
+      "seconds": 0.6
+    },
+    {
+      "name": "06_baselines",
+      "returncode": 0,
+      "seconds": 75.7
+    },
+    {
+      "name": "07_phase3_train",
+      "returncode": 0,
+      "seconds": 176.4
+    },
+    {
+      "name": "fingerprint",
+      "returncode": 0,
+      "seconds": 5.3
+    },
+    {
+      "name": "07_phase3_test (re-derive)",
+      "returncode": 0,
+      "seconds": 9.1
+    },
+    {
+      "name": "08a_phase4_audit",
+      "returncode": 0,
+      "seconds": 101.6
+    },
+    {
+      "name": "08b_phase4_audit",
+      "returncode": 0,
+      "seconds": 28.6
+    },
+    {
+      "name": "09_demo_page",
+      "returncode": 0,
+      "seconds": 2.5
+    },
+    {
+      "name": "11_zoom_figure",
+      "returncode": 0,
+      "seconds": 2.3
+    },
+    {
+      "name": "wrap-up",
+      "returncode": 0,
+      "seconds": 0.7
+    }
+  ],
+  "features_fingerprint_ok": true,
+  "test_record_match": true,
+  "dirty_files": [
+    "data/data_dictionary.md",
+    "demo/index.html",
+    "models/gbt_case_split.joblib",
+    "models/gbt_main.joblib",
+    "reports/fix_two_cases.json",
+    "reports/phase1_checks.json",
+    "reports/phase2_checks.json",
+    "reports/phase3_checks.json",
+    "reports/phase4a_checks.json",
+    "reports/phase4b_checks.json",
+    "results/phase3_frozen.json",
+    "results/phase4/a_split_case.json"
+  ],
+  "untracked_not_ignored": [],
+  "unexpected_changes": [],
+  "ok": true,
+  "compute_seconds": 722.0
+}

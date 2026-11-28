@@ -1,0 +1,137 @@
+{
+  "python": "3.13.14",
+  "executable": "C:\\Users\\WANG\\AppData\\Local\\Temp\\repro5b\\.venv\\Scripts\\python.exe",
+  "packages": {
+    "pandas": "3.0.5",
+    "numpy": "2.5.1",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0"
+  },
+  "clone_path": "C:\\Users\\WANG\\AppData\\Local\\Temp\\repro5b\\repo",
+  "data_path": "C:\\Users\\WANG\\AppData\\Local\\Temp\\repro5b\\vitaldb",
+  "clone_commit": "d1e4f0111e67c148fdad159683f0f25f1fdb0185",
+  "steps": [
+    {
+      "name": "git clone",
+      "returncode": 0,
+      "seconds": 2.6
+    },
+    {
+      "name": "copy vitaldb",
+      "returncode": 0,
+      "seconds": 10.9
+    },
+    {
+      "name": "python -m venv",
+      "returncode": 0,
+      "seconds": 8.9
+    },
+    {
+      "name": "pip install",
+      "returncode": 0,
+      "seconds": 135.1
+    },
+    {
+      "name": "00_fetch_vitaldb",
+      "returncode": 0,
+      "seconds": 2.6
+    },
+    {
+      "name": "00b_event_summary",
+      "returncode": 0,
+      "seconds": 73.2
+    },
+    {
+      "name": "01_split_patients",
+      "returncode": 0,
+      "seconds": 2.3
+    },
+    {
+      "name": "02_build_features",
+      "returncode": 0,
+      "seconds": 201.9
+    },
+    {
+      "name": "03_check_phase1",
+      "returncode": 0,
+      "seconds": 37.9
+    },
+    {
+      "name": "04_fix_two_cases",
+      "returncode": 0,
+      "seconds": 1.4
+    },
+    {
+      "name": "05_alarm_sim --selftest",
+      "returncode": 0,
+      "seconds": 0.6
+    },
+    {
+      "name": "06_baselines",
+      "returncode": 0,
+      "seconds": 75.7
+    },
+    {
+      "name": "07_phase3_train",
+      "returncode": 0,
+      "seconds": 176.4
+    },
+    {
+      "name": "fingerprint",
+      "returncode": 0,
+      "seconds": 5.3
+    },
+    {
+      "name": "07_phase3_test (re-derive)",
+      "returncode": 0,
+      "seconds": 9.1
+    },
+    {
+      "name": "08a_phase4_audit",
+      "returncode": 0,
+      "seconds": 101.6
+    },
+    {
+      "name": "08b_phase4_audit",
+      "returncode": 0,
+      "seconds": 28.6
+    },
+    {
+      "name": "09_demo_page",
+      "returncode": 0,
+      "seconds": 2.5
+    },
+    {
+      "name": "11_zoom_figure",
+      "returncode": 0,
+      "seconds": 2.3
+    },
+    {
+      "name": "wrap-up",
+      "returncode": 0,
+      "seconds": 0.7
+    }
+  ],
+  "features_fingerprint_ok": true,
+  "test_record_match": true,
+  "dirty_files": [
+    "data/data_dictionary.md",
+    "demo/index.html",
+    "models/gbt_case_split.joblib",
+    "models/gbt_main.joblib",
+    "reports/fix_two_cases.json",
+    "reports/phase1_checks.json",
+    "reports/phase2_checks.json",
+    "reports/phase3_checks.json",
+    "reports/phase4a_checks.json",
+    "reports/phase4b_checks.json",
+    "results/phase3_frozen.json",
+    "results/phase4/a_split_case.json"
+  ],
+  "untracked_not_ignored": [],
+  "compute_seconds": 722.0,
+  "created_at": "2026-11-28T22:16:51",
+  "notes": "The virtual environment and the copy of the raw data were created once in this session (pip used the aliyun PyPI mirror because the direct PyPI download averaged about 26 KB/s); the repository was re-cloned from the final commit before this run. All 16 pipeline steps returned 0."
+}

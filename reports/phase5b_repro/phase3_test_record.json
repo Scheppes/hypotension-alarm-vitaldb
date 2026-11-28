@@ -1,0 +1,28 @@
+{
+  "run_time": "2026-11-28T22:14:03",
+  "script": "src/07_phase3_test.py",
+  "model_sha256": "10b6686b6d63892ad2579f82cd7664ce205a764a444a82bc7f83e2a76ee20856",
+  "frozen_sha256": "1c771995061137651dd57dd3db7027befcf6379f624b000efd2c336a9820950d",
+  "n_rows": 201333,
+  "n_cases": 533,
+  "n_subjects": 506,
+  "n_events": 2196,
+  "hours": 1933.3200000000015,
+  "detection_rate_b2": 0.4412568306010929,
+  "false_alarms_per_hour_b2": 1.0417313222849804,
+  "envelope_b2": 0.43169398907103823,
+  "n_bootstrap": 1000,
+  "bootstrap_seed": 2026,
+  "sklearn_version": "1.9.1",
+  "cohort": {
+    "n_cases": 533,
+    "n_subjects": 506,
+    "n_rows": 201333,
+    "n_cases_age_lt18": 5,
+    "n_subjects_age_lt18": 4,
+    "age_min": 8.0,
+    "age_median": 59.0,
+    "n_events": 2196,
+    "hours": 1933.32
+  }
+}
