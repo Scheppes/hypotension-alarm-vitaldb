@@ -52,14 +52,20 @@ Files that are allowed to change, and why
   byte between runs even when the fitted parameters are identical. That they are
   still the *same* models is proven by the tables they produce: every
   ``results/phase2_*`` and ``results/phase3_*`` table must stay byte-identical.
+* ``results/phase4/a_split_case.json``: it records the SHA-256 of the refit
+  case-split model, which differs for the same reason.
 * ``results/phase3_frozen.json``: it carries a ``frozen_at`` timestamp and the
   SHA-256 of the new model file.
+* ``demo/index.html``: its embedded ``data_version`` is that same timestamp.
+* ``data/data_dictionary.md``: its header states how many minutes the feature build
+  took.
 * ``reports/phase*_checks.json`` and ``reports/fix_two_cases.json``: they carry
   timestamps and measured durations.
 * ``results/*.png``: matplotlib rendering can differ slightly with fonts.
 
-Anything else that changes is a failure: it means the pipeline no longer
-reproduces the shipped tables.
+Every one of these is a timestamp or a hash of a refitted object; none of them is a
+reported number. Anything else that changes is a failure: it means the pipeline no
+longer reproduces the shipped tables.
 """
 import argparse
 import importlib.util
@@ -82,7 +88,8 @@ HOLD = REPO / "results" / "phase3_test_record.json.__hold__"
 NEW_RECORD_COPY = REPO / "reports" / "run_all_test_record.json"
 
 ALLOWED_EXACT = {"models/gbt_main.joblib", "models/gbt_case_split.joblib", "models/lr_map.joblib",
-                 "results/phase3_frozen.json", "reports/fix_two_cases.json"}
+                 "results/phase3_frozen.json", "results/phase4/a_split_case.json", "demo/index.html",
+                 "data/data_dictionary.md", "reports/fix_two_cases.json"}
 ALLOWED_RE = re.compile(r"^reports/phase\d+[a-z]?_checks\.json$|^results/[^/]+\.png$")
 
 RECORD_FIELDS = ["detection_rate_b2", "false_alarms_per_hour_b2", "envelope_b2", "n_rows", "n_cases",
