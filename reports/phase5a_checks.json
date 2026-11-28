@@ -1,0 +1,74 @@
+{
+ "demo_index_sha256": "468c4ef6bb96acbd381c188db99c95f3a8bb9b0da4afc97c132be158e653967e",
+ "demo_index_bytes": 562072,
+ "generator": "src/09_demo_page.py",
+ "generator_reproducible": true,
+ "generator_sha256_runs": [
+  "468c4ef6bb96acbd381c188db99c95f3a8bb9b0da4afc97c132be158e653967e",
+  "468c4ef6bb96acbd381c188db99c95f3a8bb9b0da4afc97c132be158e653967e"
+ ],
+ "generator_wall_seconds": 0.9,
+ "generator_peak_working_set_mb": 166,
+ "selftest": {
+  "checks": 12,
+  "passed": 12
+ },
+ "external_resources_found": [],
+ "cases": [
+  {
+   "stratum": "caught",
+   "caseid": 4987,
+   "subjectid": 4344,
+   "dur_h": 5.35,
+   "window": [
+    1530,
+    2391
+   ]
+  },
+  {
+   "stratum": "false_alarm",
+   "caseid": 3794,
+   "subjectid": 957,
+   "dur_h": 4.76,
+   "window": [
+    7830,
+    8550
+   ]
+  },
+  {
+   "stratum": "missed",
+   "caseid": 362,
+   "subjectid": 3230,
+   "dur_h": 4.98,
+   "window": [
+    783,
+    1503
+   ]
+  }
+ ],
+ "n_val_cases": 538,
+ "n_candidates": 470,
+ "strata_counts": {
+  "caught": 8,
+  "false_alarm": 236,
+  "missed": 347
+ },
+ "acceptance": {
+  "script": "任务包/验收_第5a期.py",
+  "exit_code": 0,
+  "gates": [
+   "X0",
+   "F",
+   "X",
+   "T",
+   "S",
+   "D",
+   "L",
+   "C",
+   "R",
+   "H",
+   "M"
+  ],
+  "result_file": "任务包/验收结果_第5a期.json"
+ }
+}

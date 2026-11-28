@@ -1,0 +1,202 @@
+{
+  "cases": {
+    "4": {
+      "before": {
+        "rows": 20987,
+        "sec_min": 3,
+        "sec_max": 20989,
+        "columns": [
+          "sec",
+          "ART_DBP",
+          "ART_MBP",
+          "ART_SBP",
+          "BT",
+          "ETCO2",
+          "HR",
+          "PLETH_SPO2"
+        ],
+        "oob": {},
+        "oob_total": 0,
+        "n_events": 8,
+        "event_secs": 977,
+        "n_valid_map": 19796,
+        "map_min": 28.0,
+        "map_max": 196.0
+      },
+      "after": {
+        "rows": 20987,
+        "sec_min": 3,
+        "sec_max": 20989,
+        "columns": [
+          "sec",
+          "ART_DBP",
+          "ART_MBP",
+          "ART_SBP",
+          "BT",
+          "ETCO2",
+          "HR",
+          "PLETH_SPO2"
+        ],
+        "oob": {},
+        "oob_total": 0,
+        "n_events": 8,
+        "event_secs": 977,
+        "n_valid_map": 19796,
+        "map_min": 28.0,
+        "map_max": 196.0
+      },
+      "before_source": "原件",
+      "before_from_backup": {
+        "rows": 20987,
+        "sec_min": 3,
+        "sec_max": 20989,
+        "columns": [
+          "sec",
+          "ART_DBP",
+          "ART_MBP",
+          "ART_SBP",
+          "BT",
+          "ETCO2",
+          "HR",
+          "PLETH_SPO2"
+        ],
+        "oob": {
+          "ART_MBP": {
+            "n": 1293,
+            "min": -61.0,
+            "max": 289.0
+          },
+          "ART_SBP": {
+            "n": 1334,
+            "min": -35.0,
+            "max": 239.0
+          },
+          "ART_DBP": {
+            "n": 1324,
+            "min": -74.0,
+            "max": 230.0
+          },
+          "ETCO2": {
+            "n": 496,
+            "min": 0.0,
+            "max": 38.0
+          },
+          "BT": {
+            "n": 2290,
+            "min": 20.4,
+            "max": 36.7
+          }
+        },
+        "oob_total": 6737,
+        "n_events": 9,
+        "event_secs": 2061,
+        "n_valid_map": 20880,
+        "map_min": -61.0,
+        "map_max": 289.0
+      },
+      "rows_unchanged": true,
+      "clean": true
+    },
+    "7": {
+      "before": {
+        "rows": 15249,
+        "sec_min": 2,
+        "sec_max": 15250,
+        "columns": [
+          "sec",
+          "ART_DBP",
+          "ART_MBP",
+          "ART_SBP",
+          "BT",
+          "CVP",
+          "ETCO2",
+          "HR",
+          "PLETH_SPO2"
+        ],
+        "oob": {},
+        "oob_total": 0,
+        "n_events": 1,
+        "event_secs": 159,
+        "n_valid_map": 13990,
+        "map_min": 21.0,
+        "map_max": 198.0
+      },
+      "after": {
+        "rows": 15249,
+        "sec_min": 2,
+        "sec_max": 15250,
+        "columns": [
+          "sec",
+          "ART_DBP",
+          "ART_MBP",
+          "ART_SBP",
+          "BT",
+          "CVP",
+          "ETCO2",
+          "HR",
+          "PLETH_SPO2"
+        ],
+        "oob": {},
+        "oob_total": 0,
+        "n_events": 1,
+        "event_secs": 159,
+        "n_valid_map": 13990,
+        "map_min": 21.0,
+        "map_max": 198.0
+      },
+      "before_source": "原件",
+      "before_from_backup": {
+        "rows": 15249,
+        "sec_min": 2,
+        "sec_max": 15250,
+        "columns": [
+          "sec",
+          "ART_DBP",
+          "ART_MBP",
+          "ART_SBP",
+          "BT",
+          "CVP",
+          "ETCO2",
+          "HR",
+          "PLETH_SPO2"
+        ],
+        "oob": {
+          "ART_MBP": {
+            "n": 1495,
+            "min": -55.0,
+            "max": 261.0
+          },
+          "ART_SBP": {
+            "n": 1421,
+            "min": -55.0,
+            "max": 268.0
+          },
+          "ART_DBP": {
+            "n": 1167,
+            "min": -60.0,
+            "max": 254.0
+          },
+          "ETCO2": {
+            "n": 1283,
+            "min": 0.0,
+            "max": 52.0
+          },
+          "CVP": {
+            "n": 3155,
+            "min": -12.0,
+            "max": 299.0
+          }
+        },
+        "oob_total": 8521,
+        "n_events": 1,
+        "event_secs": 1422,
+        "n_valid_map": 15249,
+        "map_min": -55.0,
+        "map_max": 261.0
+      },
+      "rows_unchanged": true,
+      "clean": true
+    }
+  },
+  "backup_dir": "D:\\WB项目文件\\黑客松竞赛\\vitaldb\\cases\\_backup_before_fix"
+}

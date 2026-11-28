@@ -1,0 +1,836 @@
+{
+  "version": "V1.0",
+  "track": "B",
+  "time": "2026-11-28 11:37:58",
+  "elapsed_sec": 23.9,
+  "timing_sec": {
+    "b1": 19.3,
+    "b2": 1.9,
+    "b3": 0.0,
+    "b4": 1.4
+  },
+  "peak_mem_mb": 425.0,
+  "outputs": [
+    "b_events.parquet",
+    "b_failure_alarms_test.parquet",
+    "b_failure_cases_test.parquet",
+    "b_failure_events_test.parquet",
+    "b_outcome_curve.csv",
+    "b_outcome_oracle.csv",
+    "b_state_alarms_test.parquet",
+    "b_state_alarms_val.parquet",
+    "b_state_mechanism.csv",
+    "b_stratified.csv"
+  ],
+  "checks": {
+    "Z0 冻结文件在我的运行期间没变": {
+      "passed": true,
+      "detail": {
+        "核对文件数": 52,
+        "变了的": {}
+      }
+    },
+    "Z1 事件数随阈值单调（60 ≤ 65 ≤ 70）": {
+      "passed": true,
+      "detail": {
+        "60": {
+          "val": 1252,
+          "test": 1137
+        },
+        "65（events.parquet）": {
+          "val": 2410,
+          "test": 2196
+        },
+        "70": {
+          "val": 3825,
+          "test": 3576
+        }
+      }
+    },
+    "Z2 事件表里的手术都属于该份（有事件的手术才出现在表里）": {
+      "passed": true,
+      "detail": {
+        "有事件的手术数": {
+          "60": {
+            "val": 391,
+            "test": 375
+          },
+          "70": {
+            "val": 490,
+            "test": 492
+          }
+        },
+        "该份手术数": {
+          "val": 538,
+          "test": 533
+        }
+      }
+    },
+    "Z3 每段事件的 n_sec ≥ 60、end ≥ start": {
+      "passed": true,
+      "detail": {
+        "最小 n_sec": 60
+      }
+    },
+    "Z4 曲线表：警报数 = 真 + 假": {
+      "passed": true,
+      "detail": {
+        "行数": 100
+      }
+    },
+    "Z5 曲线表：检出率 = 抓到数 ÷ 事件数": {
+      "passed": true,
+      "detail": {}
+    },
+    "Z6 曲线表行数 = 2 阈值 × 2 份 × (4 选手 × 6 预算 + 现状 1)": {
+      "passed": true,
+      "detail": {
+        "行数": 100
+      }
+    },
+    "Z7 理论上界 ≤ 事件数、且 ≥ 主模型抓到数": {
+      "passed": true,
+      "detail": [
+        {
+          "thr": 60,
+          "split": "val",
+          "n_events": 1252,
+          "n_detected_oracle": 703,
+          "detection_rate": 0.5615015974440895,
+          "n_unalertable": 549
+        },
+        {
+          "thr": 60,
+          "split": "test",
+          "n_events": 1137,
+          "n_detected_oracle": 653,
+          "detection_rate": 0.5743183817062445,
+          "n_unalertable": 484
+        },
+        {
+          "thr": 70,
+          "split": "val",
+          "n_events": 3825,
+          "n_detected_oracle": 3008,
+          "detection_rate": 0.78640522875817,
+          "n_unalertable": 817
+        },
+        {
+          "thr": 70,
+          "split": "test",
+          "n_events": 3576,
+          "n_detected_oracle": 2831,
+          "detection_rate": 0.7916666666666666,
+          "n_unalertable": 745
+        }
+      ]
+    },
+    "Z8 分层把病例分完、加总回到整份（预算 2 主模型）": {
+      "passed": true,
+      "detail": {
+        "按变量加总": [
+          {
+            "split": "val",
+            "variable": "age",
+            "n_cases": 538,
+            "n_events": 2410.0,
+            "n_detected": 1099.0
+          },
+          {
+            "split": "val",
+            "variable": "asa",
+            "n_cases": 538,
+            "n_events": 2410.0,
+            "n_detected": 1099.0
+          },
+          {
+            "split": "val",
+            "variable": "emop",
+            "n_cases": 538,
+            "n_events": 2410.0,
+            "n_detected": 1099.0
+          },
+          {
+            "split": "val",
+            "variable": "optype",
+            "n_cases": 538,
+            "n_events": 2410.0,
+            "n_detected": 1099.0
+          },
+          {
+            "split": "test",
+            "variable": "age",
+            "n_cases": 533,
+            "n_events": 2196.0,
+            "n_detected": 969.0
+          },
+          {
+            "split": "test",
+            "variable": "asa",
+            "n_cases": 533,
+            "n_events": 2196.0,
+            "n_detected": 969.0
+          },
+          {
+            "split": "test",
+            "variable": "emop",
+            "n_cases": 533,
+            "n_events": 2196.0,
+            "n_detected": 969.0
+          },
+          {
+            "split": "test",
+            "variable": "optype",
+            "n_cases": 533,
+            "n_events": 2196.0,
+            "n_detected": 969.0
+          }
+        ],
+        "整份（事件, 抓到）": {
+          "val": [
+            2410,
+            1099
+          ],
+          "test": [
+            2196,
+            969
+          ]
+        }
+      }
+    },
+    "Z9 分层：每层事件数为 0 时检出率留空": {
+      "passed": true,
+      "detail": {
+        "事件数为 0 的行": 0
+      }
+    },
+    "Z10 失败病例表：事件数 / 抓到数 / 警报数与逐病例表一致；抓到的事件都指向真实警报": {
+      "passed": true,
+      "detail": [
+        {
+          "list": "most_missed",
+          "caseid": 3058,
+          "events": 37,
+          "detected": 17,
+          "alarms": 38,
+          "n_true_alarms": 15,
+          "n_false": 23
+        },
+        {
+          "list": "most_missed",
+          "caseid": 241,
+          "events": 36,
+          "detected": 18,
+          "alarms": 21,
+          "n_true_alarms": 15,
+          "n_false": 6
+        },
+        {
+          "list": "most_missed",
+          "caseid": 5884,
+          "events": 22,
+          "detected": 4,
+          "alarms": 6,
+          "n_true_alarms": 4,
+          "n_false": 2
+        },
+        {
+          "list": "most_missed",
+          "caseid": 3291,
+          "events": 28,
+          "detected": 13,
+          "alarms": 29,
+          "n_true_alarms": 11,
+          "n_false": 18
+        },
+        {
+          "list": "most_missed",
+          "caseid": 4997,
+          "events": 20,
+          "detected": 7,
+          "alarms": 26,
+          "n_true_alarms": 7,
+          "n_false": 19
+        },
+        {
+          "list": "noisiest",
+          "caseid": 1208,
+          "events": 6,
+          "detected": 4,
+          "alarms": 27,
+          "n_true_alarms": 4,
+          "n_false": 23
+        },
+        {
+          "list": "noisiest",
+          "caseid": 3058,
+          "events": 37,
+          "detected": 17,
+          "alarms": 38,
+          "n_true_alarms": 15,
+          "n_false": 23
+        },
+        {
+          "list": "noisiest",
+          "caseid": 1069,
+          "events": 22,
+          "detected": 10,
+          "alarms": 29,
+          "n_true_alarms": 9,
+          "n_false": 20
+        },
+        {
+          "list": "noisiest",
+          "caseid": 3521,
+          "events": 14,
+          "detected": 7,
+          "alarms": 26,
+          "n_true_alarms": 7,
+          "n_false": 19
+        },
+        {
+          "list": "noisiest",
+          "caseid": 4997,
+          "events": 20,
+          "detected": 7,
+          "alarms": 26,
+          "n_true_alarms": 7,
+          "n_false": 19
+        }
+      ]
+    },
+    "Z11 失败病例表：漏掉的事件都写明了原因、抓到的事件原因为空": {
+      "passed": true,
+      "detail": {
+        "miss_reason 取值": [
+          "",
+          "model_missed",
+          "no_decision_time no_row_in_window",
+          "no_decision_time start_le_600",
+          "refractory_gap"
+        ]
+      }
+    },
+    "Z12 状态型：真 + 假 = 总数；状态 ≥ 30 秒；重触发间隔 ≥ 60 秒；占住漏掉数不为负": {
+      "passed": true,
+      "detail": {
+        "逐警报行数": 20241,
+        "最短状态": 30.0,
+        "最小重触发间隔": 60.0
+      }
+    },
+    "Z13 状态型与固定型在同一份、同一预算上的警报数（供报告解释机制用）": {
+      "passed": true,
+      "detail": [
+        {
+          "split": "val",
+          "model": "gbt_main",
+          "fixed_alarms": 3011,
+          "state_alarms": 4239,
+          "fixed_detected": 1099,
+          "fixed_events": 2410
+        },
+        {
+          "split": "val",
+          "model": "lr_map",
+          "fixed_alarms": 4468,
+          "state_alarms": 2489,
+          "fixed_detected": 1002,
+          "fixed_events": 2410
+        },
+        {
+          "split": "val",
+          "model": "rule_map",
+          "fixed_alarms": 4576,
+          "state_alarms": 3493,
+          "fixed_detected": 1009,
+          "fixed_events": 2410
+        },
+        {
+          "split": "test",
+          "model": "gbt_main",
+          "fixed_alarms": 2884,
+          "state_alarms": 4196,
+          "fixed_detected": 969,
+          "fixed_events": 2196
+        },
+        {
+          "split": "test",
+          "model": "lr_map",
+          "fixed_alarms": 4419,
+          "state_alarms": 2401,
+          "fixed_detected": 948,
+          "fixed_events": 2196
+        },
+        {
+          "split": "test",
+          "model": "rule_map",
+          "fixed_alarms": 4523,
+          "state_alarms": 3423,
+          "fixed_detected": 922,
+          "fixed_events": 2196
+        }
+      ]
+    },
+    "Z14 状态型逐声警报的加总 = 第 3 期冻结的逐病例表（同一份、预算 2）": {
+      "passed": true,
+      "detail": "6 组全部一致"
+    }
+  },
+  "state_vs_fixed_alarms": [
+    {
+      "split": "val",
+      "model": "gbt_main",
+      "fixed_alarms": 3011,
+      "state_alarms": 4239,
+      "fixed_detected": 1099,
+      "fixed_events": 2410
+    },
+    {
+      "split": "val",
+      "model": "lr_map",
+      "fixed_alarms": 4468,
+      "state_alarms": 2489,
+      "fixed_detected": 1002,
+      "fixed_events": 2410
+    },
+    {
+      "split": "val",
+      "model": "rule_map",
+      "fixed_alarms": 4576,
+      "state_alarms": 3493,
+      "fixed_detected": 1009,
+      "fixed_events": 2410
+    },
+    {
+      "split": "test",
+      "model": "gbt_main",
+      "fixed_alarms": 2884,
+      "state_alarms": 4196,
+      "fixed_detected": 969,
+      "fixed_events": 2196
+    },
+    {
+      "split": "test",
+      "model": "lr_map",
+      "fixed_alarms": 4419,
+      "state_alarms": 2401,
+      "fixed_detected": 948,
+      "fixed_events": 2196
+    },
+    {
+      "split": "test",
+      "model": "rule_map",
+      "fixed_alarms": 4523,
+      "state_alarms": 3423,
+      "fixed_detected": 922,
+      "fixed_events": 2196
+    }
+  ],
+  "state_diag": [
+    {
+      "split": "val",
+      "model": "gbt_main",
+      "share_rows_above_tau": 0.06750310597113364,
+      "n_above_runs": 4556,
+      "median_run_len_sec": 60.0,
+      "p90_run_len_sec": 180.0,
+      "max_run_len_sec": 1920.0,
+      "n_states": 4239,
+      "share_state_gt_300s": 0.1523944326492097,
+      "p90_state_duration_sec": 450.0,
+      "max_state_duration_sec": 11550.0
+    },
+    {
+      "split": "val",
+      "model": "lr_map",
+      "share_rows_above_tau": 0.10499971880096733,
+      "n_above_runs": 2529,
+      "median_run_len_sec": 120.0,
+      "p90_run_len_sec": 600.0,
+      "max_run_len_sec": 4260.0,
+      "n_states": 2489,
+      "share_state_gt_300s": 0.31860184813177983,
+      "p90_state_duration_sec": 930.0,
+      "max_state_duration_sec": 14520.0
+    },
+    {
+      "split": "val",
+      "model": "rule_map",
+      "share_rows_above_tau": 0.09741757033810348,
+      "n_above_runs": 3515,
+      "median_run_len_sec": 90.0,
+      "p90_run_len_sec": 360.0,
+      "max_run_len_sec": 2580.0,
+      "n_states": 3493,
+      "share_state_gt_300s": 0.26882336100772974,
+      "p90_state_duration_sec": 660.0,
+      "max_state_duration_sec": 6630.0
+    },
+    {
+      "split": "test",
+      "model": "gbt_main",
+      "share_rows_above_tau": 0.06021864274609726,
+      "n_above_runs": 4531,
+      "median_run_len_sec": 60.0,
+      "p90_run_len_sec": 180.0,
+      "max_run_len_sec": 1680.0,
+      "n_states": 4196,
+      "share_state_gt_300s": 0.14370829361296472,
+      "p90_state_duration_sec": 420.0,
+      "max_state_duration_sec": 22470.0
+    },
+    {
+      "split": "test",
+      "model": "lr_map",
+      "share_rows_above_tau": 0.09763426760640333,
+      "n_above_runs": 2444,
+      "median_run_len_sec": 120.0,
+      "p90_run_len_sec": 570.0,
+      "max_run_len_sec": 3690.0,
+      "n_states": 2401,
+      "share_state_gt_300s": 0.3102873802582257,
+      "p90_state_duration_sec": 900.0,
+      "max_state_duration_sec": 15360.0
+    },
+    {
+      "split": "test",
+      "model": "rule_map",
+      "share_rows_above_tau": 0.08927994913898864,
+      "n_above_runs": 3459,
+      "median_run_len_sec": 90.0,
+      "p90_run_len_sec": 360.0,
+      "max_run_len_sec": 2520.0,
+      "n_states": 3423,
+      "share_state_gt_300s": 0.2509494595384166,
+      "p90_state_duration_sec": 630.0,
+      "max_state_duration_sec": 4320.0
+    }
+  ],
+  "strat_diag": [
+    {
+      "split": "val",
+      "variable": "age",
+      "level": "<65",
+      "n_cases": 333,
+      "n_subjects": 310,
+      "n_events": 1275.0,
+      "hours": 1146.52
+    },
+    {
+      "split": "val",
+      "variable": "age",
+      "level": ">=65",
+      "n_cases": 205,
+      "n_subjects": 197,
+      "n_events": 1135.0,
+      "hours": 740.66
+    },
+    {
+      "split": "val",
+      "variable": "asa",
+      "level": "I-II",
+      "n_cases": 443,
+      "n_subjects": 431,
+      "n_events": 1726.0,
+      "hours": 1547.0
+    },
+    {
+      "split": "val",
+      "variable": "asa",
+      "level": "III+",
+      "n_cases": 86,
+      "n_subjects": 71,
+      "n_events": 663.0,
+      "hours": 312.22
+    },
+    {
+      "split": "val",
+      "variable": "asa",
+      "level": "missing",
+      "n_cases": 9,
+      "n_subjects": 9,
+      "n_events": 21.0,
+      "hours": 27.96
+    },
+    {
+      "split": "val",
+      "variable": "emop",
+      "level": "elective",
+      "n_cases": 477,
+      "n_subjects": 461,
+      "n_events": 2128.0,
+      "hours": 1708.2799999999997
+    },
+    {
+      "split": "val",
+      "variable": "emop",
+      "level": "emergency",
+      "n_cases": 61,
+      "n_subjects": 57,
+      "n_events": 282.0,
+      "hours": 178.9
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Biliary/Pancreas",
+      "n_cases": 44,
+      "n_subjects": 44,
+      "n_events": 277.0,
+      "hours": 187.53000000000003
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Breast",
+      "n_cases": 2,
+      "n_subjects": 2,
+      "n_events": 6.0,
+      "hours": 8.530000000000001
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Colorectal",
+      "n_cases": 54,
+      "n_subjects": 53,
+      "n_events": 231.0,
+      "hours": 170.12999999999997
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Hepatic",
+      "n_cases": 35,
+      "n_subjects": 34,
+      "n_events": 126.0,
+      "hours": 143.19
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Major resection",
+      "n_cases": 87,
+      "n_subjects": 87,
+      "n_events": 235.0,
+      "hours": 287.09999999999997
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Minor resection",
+      "n_cases": 85,
+      "n_subjects": 85,
+      "n_events": 225.0,
+      "hours": 206.09
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Others",
+      "n_cases": 92,
+      "n_subjects": 82,
+      "n_events": 494.0,
+      "hours": 268.40000000000003
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Stomach",
+      "n_cases": 77,
+      "n_subjects": 76,
+      "n_events": 270.0,
+      "hours": 310.37
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Thyroid",
+      "n_cases": 16,
+      "n_subjects": 16,
+      "n_events": 51.0,
+      "hours": 46.760000000000005
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Transplantation",
+      "n_cases": 37,
+      "n_subjects": 37,
+      "n_events": 386.0,
+      "hours": 222.77000000000004
+    },
+    {
+      "split": "val",
+      "variable": "optype",
+      "level": "Vascular",
+      "n_cases": 9,
+      "n_subjects": 9,
+      "n_events": 109.0,
+      "hours": 36.31
+    },
+    {
+      "split": "test",
+      "variable": "age",
+      "level": "<65",
+      "n_cases": 344,
+      "n_subjects": 321,
+      "n_events": 1304.0,
+      "hours": 1226.97
+    },
+    {
+      "split": "test",
+      "variable": "age",
+      "level": ">=65",
+      "n_cases": 189,
+      "n_subjects": 185,
+      "n_events": 892.0,
+      "hours": 706.3499999999999
+    },
+    {
+      "split": "test",
+      "variable": "asa",
+      "level": "I-II",
+      "n_cases": 437,
+      "n_subjects": 430,
+      "n_events": 1619.0,
+      "hours": 1576.79
+    },
+    {
+      "split": "test",
+      "variable": "asa",
+      "level": "III+",
+      "n_cases": 85,
+      "n_subjects": 68,
+      "n_events": 518.0,
+      "hours": 323.22999999999996
+    },
+    {
+      "split": "test",
+      "variable": "asa",
+      "level": "missing",
+      "n_cases": 11,
+      "n_subjects": 11,
+      "n_events": 59.0,
+      "hours": 33.3
+    },
+    {
+      "split": "test",
+      "variable": "emop",
+      "level": "elective",
+      "n_cases": 458,
+      "n_subjects": 441,
+      "n_events": 1874.0,
+      "hours": 1699.5700000000002
+    },
+    {
+      "split": "test",
+      "variable": "emop",
+      "level": "emergency",
+      "n_cases": 75,
+      "n_subjects": 73,
+      "n_events": 322.0,
+      "hours": 233.75000000000003
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Biliary/Pancreas",
+      "n_cases": 53,
+      "n_subjects": 53,
+      "n_events": 306.0,
+      "hours": 256.3
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Breast",
+      "n_cases": 3,
+      "n_subjects": 3,
+      "n_events": 24.0,
+      "hours": 13.91
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Colorectal",
+      "n_cases": 44,
+      "n_subjects": 44,
+      "n_events": 173.0,
+      "hours": 142.93000000000004
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Hepatic",
+      "n_cases": 38,
+      "n_subjects": 38,
+      "n_events": 156.0,
+      "hours": 164.34999999999997
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Major resection",
+      "n_cases": 82,
+      "n_subjects": 81,
+      "n_events": 208.0,
+      "hours": 264.43
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Minor resection",
+      "n_cases": 67,
+      "n_subjects": 66,
+      "n_events": 162.0,
+      "hours": 154.27999999999997
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Others",
+      "n_cases": 112,
+      "n_subjects": 98,
+      "n_events": 507.0,
+      "hours": 326.27
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Stomach",
+      "n_cases": 67,
+      "n_subjects": 67,
+      "n_events": 234.0,
+      "hours": 287.13
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Thyroid",
+      "n_cases": 12,
+      "n_subjects": 12,
+      "n_events": 11.0,
+      "hours": 37.27
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Transplantation",
+      "n_cases": 41,
+      "n_subjects": 41,
+      "n_events": 302.0,
+      "hours": 222.76
+    },
+    {
+      "split": "test",
+      "variable": "optype",
+      "level": "Vascular",
+      "n_cases": 14,
+      "n_subjects": 14,
+      "n_events": 113.0,
+      "hours": 63.69
+    }
+  ]
+}

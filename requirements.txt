@@ -1,0 +1,8 @@
+# Python 3.13.14 (Windows, 64-bit). Versions pinned to the ones used for every
+# number in this repository; `python run_all.py --check` verifies them.
+pandas==3.0.5
+numpy==2.5.1
+pyarrow==26.0.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+joblib==1.6.0

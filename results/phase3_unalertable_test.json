@@ -1,0 +1,10 @@
+{
+  "n_events": 2196,
+  "n_detected_oracle": 1627,
+  "n_unalertable": 569,
+  "n_no_decision_time": 432,
+  "n_start_le_600": 184,
+  "n_no_row_in_window": 248,
+  "n_refractory_gap": 137,
+  "n_alertable": 1764
+}

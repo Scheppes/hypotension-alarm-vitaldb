@@ -1,0 +1,11 @@
+{
+  "n_events": 2410,
+  "n_detected": 1771,
+  "detection_rate": 0.7348547717842324,
+  "n_alarms": 1469,
+  "alarms_per_hour": 0.7784101145624689,
+  "n_unalertable": 639,
+  "unalertable_fraction": 0.2651452282157676,
+  "median_lead_min": 4.6,
+  "monitoring_hours": 1887.1799999999998
+}

@@ -1,0 +1,117 @@
+{
+  "run_time": "2026-11-28T13:21:13",
+  "script": "src/08a_phase4_audit.py",
+  "only": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+  ],
+  "n_checks": 10,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "A1 三份大小与合计",
+      "passed": true,
+      "detail": {
+        "train": 2456,
+        "val": 526,
+        "test": 526
+      }
+    },
+    {
+      "check": "A1 跨份病人数（有手术落在不止一份里的病人）",
+      "passed": true,
+      "detail": {
+        "n_subjects_straddling": 60,
+        "n_subjects_total": 3376
+      }
+    },
+    {
+      "check": "A1 val 分数表结构正确；主模型与逻辑回归无缺失；规则分数缺失 <0.5%",
+      "passed": true,
+      "detail": {
+        "columns_ok": true,
+        "缺失个数": {
+          "score_rule_map": 183,
+          "score_rule_slope": 2,
+          "score_lr_map": 0,
+          "score_gbt": 0
+        },
+        "行数": 191773
+      }
+    },
+    {
+      "check": "A1 test 分数表结构正确；主模型与逻辑回归无缺失；规则分数缺失 <0.5%",
+      "passed": true,
+      "detail": {
+        "columns_ok": true,
+        "缺失个数": {
+          "score_rule_map": 170,
+          "score_rule_slope": 2,
+          "score_lr_map": 0,
+          "score_gbt": 0
+        },
+        "行数": 198958
+      }
+    },
+    {
+      "check": "A2 行数 = 2 份 × 2 种取法 × 6 预算 × 4 选手 = 96",
+      "passed": true,
+      "detail": {
+        "rows": 96
+      }
+    },
+    {
+      "check": "A2 有偏考法留下的正例 = 全部正例",
+      "passed": true,
+      "detail": {
+        "val": [
+          11714,
+          11714
+        ],
+        "test": [
+          11174,
+          11174
+        ]
+      }
+    },
+    {
+      "check": "A3 val 逐病例加总 = 汇总",
+      "passed": true,
+      "detail": {
+        "n_alarms": [
+          2770,
+          2770
+        ]
+      }
+    },
+    {
+      "check": "A3 test 逐病例加总 = 汇总",
+      "passed": true,
+      "detail": {
+        "n_alarms": [
+          2666,
+          2666
+        ]
+      }
+    },
+    {
+      "check": "A4 val 逐事件加总 = 汇总",
+      "passed": true,
+      "detail": {
+        "per_event": 285,
+        "breakdown": 285
+      }
+    },
+    {
+      "check": "A4 test 逐事件加总 = 汇总",
+      "passed": true,
+      "detail": {
+        "per_event": 248,
+        "breakdown": 248
+      }
+    }
+  ],
+  "elapsed_sec": 97.0
+}

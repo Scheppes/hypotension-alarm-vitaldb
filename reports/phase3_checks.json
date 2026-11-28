@@ -1,0 +1,607 @@
+{
+  "version": "V1.0 (2026-11-27)",
+  "time": "2026-11-28 00:05:43",
+  "selected_config": "C",
+  "selection": {
+    "A": {
+      "sum_detected": 5779,
+      "detected_b2": 1095
+    },
+    "B": {
+      "sum_detected": 5748,
+      "detected_b2": 1089
+    },
+    "C": {
+      "sum_detected": 5817,
+      "detected_b2": 1099
+    }
+  },
+  "val": {
+    "hours": 1887.18,
+    "n_cases": 538,
+    "n_events": 2410,
+    "n_rows": 195591
+  },
+  "matrix": {
+    "n_columns": 170,
+    "numeric": 133,
+    "indicators": 17,
+    "one_hot": 20,
+    "unknown_rows_val": 0,
+    "unknown_rows_train": 0
+  },
+  "imputed": [
+    "asa",
+    "BT_w60_mean",
+    "BT_w60_min",
+    "BT_w60_std",
+    "BT_w60_slope",
+    "BT_w180_mean",
+    "BT_w180_min",
+    "BT_w180_std",
+    "BT_w180_slope",
+    "BT_w300_mean",
+    "BT_w300_min",
+    "BT_w300_std",
+    "BT_w300_slope",
+    "BT_w600_mean",
+    "BT_w600_min",
+    "BT_w600_std",
+    "BT_w600_slope"
+  ],
+  "medians": {
+    "asa": 2.0,
+    "BT_w60_mean": 35.900001525878906,
+    "BT_w60_min": 35.900001525878906,
+    "BT_w60_std": 2.852929583241348e-06,
+    "BT_w60_slope": 0.0,
+    "BT_w180_mean": 35.883888244628906,
+    "BT_w180_min": 35.79999923706055,
+    "BT_w180_std": 2.08277069759788e-05,
+    "BT_w180_slope": 0.0,
+    "BT_w300_mean": 35.862998962402344,
+    "BT_w300_min": 35.79999923706055,
+    "BT_w300_std": 4.154964699409902e-05,
+    "BT_w300_slope": 0.0,
+    "BT_w600_mean": 35.847999572753906,
+    "BT_w600_min": 35.79999923706055,
+    "BT_w600_std": 0.03831125423312187,
+    "BT_w600_slope": 0.0
+  },
+  "budget_points": [
+    {
+      "config": "A",
+      "mode": "fixed",
+      "budget": 0.25,
+      "threshold": 0.4598857143485479,
+      "detection_rate": 0.24024896265560167,
+      "false_alarms_per_hour": 0.2220243961890227
+    },
+    {
+      "config": "A",
+      "mode": "fixed",
+      "budget": 0.5,
+      "threshold": 0.34867959854949676,
+      "detection_rate": 0.3522821576763486,
+      "false_alarms_per_hour": 0.496508017253256
+    },
+    {
+      "config": "A",
+      "mode": "fixed",
+      "budget": 1.0,
+      "threshold": 0.22139075863028054,
+      "detection_rate": 0.44232365145228214,
+      "false_alarms_per_hour": 0.9967252726290016
+    },
+    {
+      "config": "A",
+      "mode": "fixed",
+      "budget": 2.0,
+      "threshold": 0.17203688784493806,
+      "detection_rate": 0.45435684647302904,
+      "false_alarms_per_hour": 1.258491505844699
+    },
+    {
+      "config": "A",
+      "mode": "fixed",
+      "budget": 4.0,
+      "threshold": 0.17203688784493806,
+      "detection_rate": 0.45435684647302904,
+      "false_alarms_per_hour": 1.258491505844699
+    },
+    {
+      "config": "A",
+      "mode": "fixed",
+      "budget": 6.0,
+      "threshold": 0.17203688784493806,
+      "detection_rate": 0.45435684647302904,
+      "false_alarms_per_hour": 1.258491505844699
+    },
+    {
+      "config": "A",
+      "mode": "state",
+      "budget": 0.25,
+      "threshold": 0.515061402746886,
+      "detection_rate": 0.2078838174273859,
+      "false_alarms_per_hour": 0.19552983817123956
+    },
+    {
+      "config": "A",
+      "mode": "state",
+      "budget": 0.5,
+      "threshold": 0.4194372985581163,
+      "detection_rate": 0.34688796680497924,
+      "false_alarms_per_hour": 0.4435189012176897
+    },
+    {
+      "config": "A",
+      "mode": "state",
+      "budget": 1.0,
+      "threshold": 0.3079053829656906,
+      "detection_rate": 0.46929460580912863,
+      "false_alarms_per_hour": 0.9659915853283731
+    },
+    {
+      "config": "A",
+      "mode": "state",
+      "budget": 2.0,
+      "threshold": 0.22684920049313917,
+      "detection_rate": 0.5145228215767634,
+      "false_alarms_per_hour": 1.514428936296484
+    },
+    {
+      "config": "A",
+      "mode": "state",
+      "budget": 4.0,
+      "threshold": 0.22684920049313917,
+      "detection_rate": 0.5145228215767634,
+      "false_alarms_per_hour": 1.514428936296484
+    },
+    {
+      "config": "A",
+      "mode": "state",
+      "budget": 6.0,
+      "threshold": 0.22684920049313917,
+      "detection_rate": 0.5145228215767634,
+      "false_alarms_per_hour": 1.514428936296484
+    },
+    {
+      "config": "B",
+      "mode": "fixed",
+      "budget": 0.25,
+      "threshold": 0.45771702389529934,
+      "detection_rate": 0.23195020746887968,
+      "false_alarms_per_hour": 0.21990483154760004
+    },
+    {
+      "config": "B",
+      "mode": "fixed",
+      "budget": 0.5,
+      "threshold": 0.34701114938419886,
+      "detection_rate": 0.36016597510373444,
+      "false_alarms_per_hour": 0.4906792144893437
+    },
+    {
+      "config": "B",
+      "mode": "fixed",
+      "budget": 1.0,
+      "threshold": 0.22765605147930912,
+      "detection_rate": 0.43734439834024896,
+      "false_alarms_per_hour": 0.9771192996958421
+    },
+    {
+      "config": "B",
+      "mode": "fixed",
+      "budget": 2.0,
+      "threshold": 0.14577057059438814,
+      "detection_rate": 0.45186721991701245,
+      "false_alarms_per_hour": 1.4238175478756658
+    },
+    {
+      "config": "B",
+      "mode": "fixed",
+      "budget": 4.0,
+      "threshold": 0.14577057059438814,
+      "detection_rate": 0.45186721991701245,
+      "false_alarms_per_hour": 1.4238175478756658
+    },
+    {
+      "config": "B",
+      "mode": "fixed",
+      "budget": 6.0,
+      "threshold": 0.14577057059438814,
+      "detection_rate": 0.45186721991701245,
+      "false_alarms_per_hour": 1.4238175478756658
+    },
+    {
+      "config": "B",
+      "mode": "state",
+      "budget": 0.25,
+      "threshold": 0.4816485540342831,
+      "detection_rate": 0.24937759336099585,
+      "false_alarms_per_hour": 0.2405705868014709
+    },
+    {
+      "config": "B",
+      "mode": "state",
+      "budget": 0.5,
+      "threshold": 0.417971114905487,
+      "detection_rate": 0.33153526970954356,
+      "false_alarms_per_hour": 0.44192922773662274
+    },
+    {
+      "config": "B",
+      "mode": "state",
+      "budget": 1.0,
+      "threshold": 0.3079092352571159,
+      "detection_rate": 0.470954356846473,
+      "false_alarms_per_hour": 0.9712904969319298
+    },
+    {
+      "config": "B",
+      "mode": "state",
+      "budget": 2.0,
+      "threshold": 0.22208247280223753,
+      "detection_rate": 0.5120331950207468,
+      "false_alarms_per_hour": 1.5785457666995193
+    },
+    {
+      "config": "B",
+      "mode": "state",
+      "budget": 4.0,
+      "threshold": 0.22208247280223753,
+      "detection_rate": 0.5120331950207468,
+      "false_alarms_per_hour": 1.5785457666995193
+    },
+    {
+      "config": "B",
+      "mode": "state",
+      "budget": 6.0,
+      "threshold": 0.22208247280223753,
+      "detection_rate": 0.5120331950207468,
+      "false_alarms_per_hour": 1.5785457666995193
+    },
+    {
+      "config": "C",
+      "mode": "fixed",
+      "budget": 0.25,
+      "threshold": 0.44097363674450485,
+      "detection_rate": 0.24522821576763484,
+      "false_alarms_per_hour": 0.23580156635826993
+    },
+    {
+      "config": "C",
+      "mode": "fixed",
+      "budget": 0.5,
+      "threshold": 0.35155812350762733,
+      "detection_rate": 0.35435684647302906,
+      "false_alarms_per_hour": 0.46736400343369455
+    },
+    {
+      "config": "C",
+      "mode": "fixed",
+      "budget": 1.0,
+      "threshold": 0.2261222649597985,
+      "detection_rate": 0.4460580912863071,
+      "false_alarms_per_hour": 0.9887769052236667
+    },
+    {
+      "config": "C",
+      "mode": "fixed",
+      "budget": 2.0,
+      "threshold": 0.20669049840413475,
+      "detection_rate": 0.45601659751037343,
+      "false_alarms_per_hour": 1.0862768787291086
+    },
+    {
+      "config": "C",
+      "mode": "fixed",
+      "budget": 4.0,
+      "threshold": 0.20669049840413475,
+      "detection_rate": 0.45601659751037343,
+      "false_alarms_per_hour": 1.0862768787291086
+    },
+    {
+      "config": "C",
+      "mode": "fixed",
+      "budget": 6.0,
+      "threshold": 0.20669049840413475,
+      "detection_rate": 0.45601659751037343,
+      "false_alarms_per_hour": 1.0862768787291086
+    },
+    {
+      "config": "C",
+      "mode": "state",
+      "budget": 0.25,
+      "threshold": 0.4893842346854766,
+      "detection_rate": 0.22572614107883818,
+      "false_alarms_per_hour": 0.19235049120910558
+    },
+    {
+      "config": "C",
+      "mode": "state",
+      "budget": 0.5,
+      "threshold": 0.40425889909395313,
+      "detection_rate": 0.35352697095435687,
+      "false_alarms_per_hour": 0.45835585370764825
+    },
+    {
+      "config": "C",
+      "mode": "state",
+      "budget": 1.0,
+      "threshold": 0.3026598761278431,
+      "detection_rate": 0.48008298755186724,
+      "false_alarms_per_hour": 0.9861274494218883
+    },
+    {
+      "config": "C",
+      "mode": "state",
+      "budget": 2.0,
+      "threshold": 0.23137089065820018,
+      "detection_rate": 0.5195020746887967,
+      "false_alarms_per_hour": 1.509659915853283
+    },
+    {
+      "config": "C",
+      "mode": "state",
+      "budget": 4.0,
+      "threshold": 0.23137089065820018,
+      "detection_rate": 0.5195020746887967,
+      "false_alarms_per_hour": 1.509659915853283
+    },
+    {
+      "config": "C",
+      "mode": "state",
+      "budget": 6.0,
+      "threshold": 0.23137089065820018,
+      "detection_rate": 0.5195020746887967,
+      "false_alarms_per_hour": 1.509659915853283
+    }
+  ],
+  "oracle": {
+    "n_events": 2410,
+    "n_detected": 1771,
+    "detection_rate": 0.7348547717842324,
+    "n_alarms": 1469,
+    "alarms_per_hour": 0.7784101145624686,
+    "n_unalertable": 639,
+    "unalertable_fraction": 0.2651452282157676,
+    "median_lead_min": 4.6,
+    "monitoring_hours": 1887.1800000000007
+  },
+  "unalertable": {
+    "n_events": 2410,
+    "n_detected_oracle": 1771,
+    "n_unalertable": 639,
+    "n_no_decision_time": 463,
+    "n_start_le_600": 178,
+    "n_no_row_in_window": 285,
+    "n_refractory_gap": 176,
+    "n_alertable": 1947
+  },
+  "seconds_per_sweep_point": {
+    "mean": 0.025304800835414906,
+    "max": 0.07978415489196777,
+    "n_points": 2412
+  },
+  "timings": {
+    "preproc_train": 3.8,
+    "preproc_val": 0.8,
+    "fits": {
+      "A": 32.0,
+      "B": 25.9,
+      "C": 22.8
+    },
+    "peak_mb": {
+      "A": 3319.0,
+      "B": 3326.0,
+      "C": 3339.0
+    },
+    "sweep": 61.0,
+    "freeze": 0.1,
+    "write_scores": 0.8,
+    "tables": 2.9,
+    "check_baseline": 0.7,
+    "oracle": 0.8,
+    "bootstrap": 1.4,
+    "figure": 0.7
+  },
+  "gates": [
+    {
+      "check": "B2",
+      "name": "三个对照的逐病例（36 × 538）与逐事件表与现场重算一致",
+      "passed": true,
+      "detail": {
+        "不一致": [],
+        "条数": 0
+      }
+    },
+    {
+      "check": "T1",
+      "name": "考试份没被碰：调参份的病人一个都不属于考试份",
+      "passed": true,
+      "detail": {
+        "调参份病人数": 507,
+        "与考试份病人重合": 0
+      }
+    },
+    {
+      "check": "S3",
+      "name": "缺失率 ≥1% 的数值列正好是体温 16 列加 asa（17 列）",
+      "passed": true,
+      "detail": {
+        "填补列": [
+          "asa",
+          "BT_w60_mean",
+          "BT_w60_min",
+          "BT_w60_std",
+          "BT_w60_slope",
+          "BT_w180_mean",
+          "BT_w180_min",
+          "BT_w180_std",
+          "BT_w180_slope",
+          "BT_w300_mean",
+          "BT_w300_min",
+          "BT_w300_std",
+          "BT_w300_slope",
+          "BT_w600_mean",
+          "BT_w600_min",
+          "BT_w600_std",
+          "BT_w600_slope"
+        ],
+        "缺失率": {
+          "asa": 0.0252,
+          "BT_w60_mean": 0.1361,
+          "BT_w60_min": 0.1361,
+          "BT_w60_std": 0.1361,
+          "BT_w60_slope": 0.1361,
+          "BT_w180_mean": 0.1272,
+          "BT_w180_min": 0.1272,
+          "BT_w180_std": 0.1272,
+          "BT_w180_slope": 0.1272,
+          "BT_w300_mean": 0.1198,
+          "BT_w300_min": 0.1198,
+          "BT_w300_std": 0.1198,
+          "BT_w300_slope": 0.1198,
+          "BT_w600_mean": 0.1071,
+          "BT_w600_min": 0.1071,
+          "BT_w600_std": 0.1071,
+          "BT_w600_slope": 0.1071
+        }
+      }
+    },
+    {
+      "check": "M0",
+      "name": "矩阵列数 = 133 数值 + 17 指示 + 20 独热 = 170",
+      "passed": true,
+      "detail": {
+        "列数": 170,
+        "数值": 133,
+        "指示": 17,
+        "独热": 20,
+        "练习份没见过的类别（行）": 0,
+        "调参份": 0
+      }
+    },
+    {
+      "check": "L1",
+      "name": "从磁盘读回冻结的模型、按存下的预处理参数给调参份重新打分，与分数表逐位一致",
+      "passed": true,
+      "detail": {
+        "最大绝对差": 0.0,
+        "模型文件": "gbt_main.joblib",
+        "sha256": "5a0a6571b695be61d43dd8cb793c90e77e542a53808d32dab2cfefc86985446d",
+        "列顺序一致": true
+      }
+    },
+    {
+      "check": "B1",
+      "name": "三个对照的 36 行与第 2 期原样一致（现场按第 2 期分数与阈值重算）",
+      "passed": true,
+      "detail": {
+        "不一致": [],
+        "行数": 36
+      }
+    },
+    {
+      "check": "C0b",
+      "name": "固定型下六个预算的检出数随预算放宽单调不降",
+      "passed": true,
+      "detail": {
+        "检出数": {
+          "A": [
+            579,
+            849,
+            1066,
+            1095,
+            1095,
+            1095
+          ],
+          "B": [
+            559,
+            868,
+            1054,
+            1089,
+            1089,
+            1089
+          ],
+          "C": [
+            591,
+            854,
+            1075,
+            1099,
+            1099,
+            1099
+          ]
+        }
+      }
+    },
+    {
+      "check": "C0",
+      "name": "每个（逻辑, 配置, 预算）的实际误报/小时都不超过预算",
+      "passed": true,
+      "detail": {
+        "超预算": []
+      }
+    },
+    {
+      "check": "O2",
+      "name": "拆法的恒等式成立",
+      "passed": true,
+      "detail": {
+        "n_events": 2410,
+        "n_detected_oracle": 1771,
+        "n_unalertable": 639,
+        "n_no_decision_time": 463,
+        "n_start_le_600": 178,
+        "n_no_row_in_window": 285,
+        "n_refractory_gap": 176,
+        "n_alertable": 1947
+      }
+    },
+    {
+      "check": "O3",
+      "name": "主模型在预算 2 抓到的事件数不超过理论上界",
+      "passed": true,
+      "detail": {
+        "主模型": 1099,
+        "理论上界": 1771
+      }
+    },
+    {
+      "check": "Q1",
+      "name": "六条扫描轨迹的扫描点齐全且升序（401 个分位点 ∪ 全部触发）",
+      "passed": true,
+      "detail": {
+        "每点": {
+          "fixed|A": 402,
+          "fixed|B": 402,
+          "fixed|C": 402,
+          "state|A": 402,
+          "state|B": 402,
+          "state|C": 402
+        },
+        "最小间隔": {
+          "fixed|A": 3.029038626308194e-05,
+          "fixed|B": 3.200621780272226e-05,
+          "fixed|C": 3.129721994886252e-05,
+          "state|A": 3.029038626308194e-05,
+          "state|B": 3.200621780272226e-05,
+          "state|C": 3.129721994886252e-05
+        }
+      }
+    },
+    {
+      "check": "G6",
+      "name": "预演图存在且是有效的 PNG",
+      "passed": true,
+      "detail": {
+        "文件": "fig_phase3_val_preview.png",
+        "字节数": 252154
+      }
+    }
+  ],
+  "all_passed": true,
+  "elapsed_seconds": 155.5,
+  "cwd": "D:\\WB项目文件\\黑客松竞赛\\repo"
+}

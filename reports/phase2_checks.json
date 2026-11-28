@@ -1,0 +1,530 @@
+{
+  "version": "V1.1 (2026-11-27)",
+  "time": "2026-11-27 11:26:58",
+  "hours_val": 1887.18,
+  "n_val_cases": 538,
+  "n_val_rows": 195591,
+  "n_events_val": 2410,
+  "budgets": [
+    0.25,
+    0.5,
+    1,
+    2,
+    4,
+    6
+  ],
+  "modes": [
+    "fixed",
+    "state"
+  ],
+  "models": [
+    "rule_map",
+    "rule_slope",
+    "lr_map"
+  ],
+  "budget_points": [
+    {
+      "mode": "fixed",
+      "model": "rule_map",
+      "budget": 0.25,
+      "threshold": -60.16666793823242,
+      "false_alarms_per_hour": 0.14942930722029696,
+      "detection_rate": 0.057676348547717846
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_map",
+      "budget": 0.5,
+      "threshold": -63.91666793823242,
+      "false_alarms_per_hour": 0.47478247967867404,
+      "detection_rate": 0.18713692946058091
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_map",
+      "budget": 1.0,
+      "threshold": -68.13333129882812,
+      "false_alarms_per_hour": 0.9951355991479351,
+      "detection_rate": 0.38630705394190873
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_map",
+      "budget": 2.0,
+      "threshold": -74.33333587646484,
+      "false_alarms_per_hour": 1.9510592524295511,
+      "detection_rate": 0.4186721991701245
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_map",
+      "budget": 4.0,
+      "threshold": -74.33333587646484,
+      "false_alarms_per_hour": 1.9510592524295511,
+      "detection_rate": 0.4186721991701245
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_map",
+      "budget": 6.0,
+      "threshold": -74.33333587646484,
+      "false_alarms_per_hour": 1.9510592524295511,
+      "detection_rate": 0.4186721991701245
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_slope",
+      "budget": 0.25,
+      "threshold": 11.52007164001466,
+      "false_alarms_per_hour": 0.193410273529817,
+      "detection_rate": 0.024481327800829875
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_slope",
+      "budget": 0.5,
+      "threshold": 7.539232192039475,
+      "false_alarms_per_hour": 0.44351890121768994,
+      "detection_rate": 0.06265560165975104
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_slope",
+      "budget": 1.0,
+      "threshold": 4.417469291687012,
+      "false_alarms_per_hour": 0.9755296262147756,
+      "detection_rate": 0.13651452282157675
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_slope",
+      "budget": 2.0,
+      "threshold": 2.2430248260498047,
+      "false_alarms_per_hour": 1.9690755518816436,
+      "detection_rate": 0.22863070539419086
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_slope",
+      "budget": 4.0,
+      "threshold": 0.23712264001369476,
+      "false_alarms_per_hour": 3.995909240242055,
+      "detection_rate": 0.31825726141078836
+    },
+    {
+      "mode": "fixed",
+      "model": "rule_slope",
+      "budget": 6.0,
+      "threshold": -38.27251052856445,
+      "false_alarms_per_hour": 5.209889888616878,
+      "detection_rate": 0.3921161825726141
+    },
+    {
+      "mode": "fixed",
+      "model": "lr_map",
+      "budget": 0.25,
+      "threshold": 0.33321904089446863,
+      "false_alarms_per_hour": 0.2331521105564917,
+      "detection_rate": 0.1045643153526971
+    },
+    {
+      "mode": "fixed",
+      "model": "lr_map",
+      "budget": 0.5,
+      "threshold": 0.2532327489508682,
+      "false_alarms_per_hour": 0.4927987791307666,
+      "detection_rate": 0.2112033195020747
+    },
+    {
+      "mode": "fixed",
+      "model": "lr_map",
+      "budget": 1.0,
+      "threshold": 0.1520913510885265,
+      "false_alarms_per_hour": 0.9935459256668681,
+      "detection_rate": 0.3228215767634855
+    },
+    {
+      "mode": "fixed",
+      "model": "lr_map",
+      "budget": 2.0,
+      "threshold": 0.06386374600432669,
+      "false_alarms_per_hour": 1.9049587214786086,
+      "detection_rate": 0.4157676348547718
+    },
+    {
+      "mode": "fixed",
+      "model": "lr_map",
+      "budget": 4.0,
+      "threshold": 0.04328318940679847,
+      "false_alarms_per_hour": 2.44968683432423,
+      "detection_rate": 0.420746887966805
+    },
+    {
+      "mode": "fixed",
+      "model": "lr_map",
+      "budget": 6.0,
+      "threshold": 0.04328318940679847,
+      "false_alarms_per_hour": 2.44968683432423,
+      "detection_rate": 0.420746887966805
+    },
+    {
+      "mode": "state",
+      "model": "rule_map",
+      "budget": 0.25,
+      "threshold": -60.16666793823242,
+      "false_alarms_per_hour": 0.15949723926705456,
+      "detection_rate": 0.06556016597510374
+    },
+    {
+      "mode": "state",
+      "model": "rule_map",
+      "budget": 0.5,
+      "threshold": -63.400001525878906,
+      "false_alarms_per_hour": 0.4419292277366229,
+      "detection_rate": 0.18091286307053941
+    },
+    {
+      "mode": "state",
+      "model": "rule_map",
+      "budget": 1.0,
+      "threshold": -66.56666564941406,
+      "false_alarms_per_hour": 0.9760595173751312,
+      "detection_rate": 0.38298755186721994
+    },
+    {
+      "mode": "state",
+      "model": "rule_map",
+      "budget": 2.0,
+      "threshold": -69.33920944213881,
+      "false_alarms_per_hour": 1.3252577920495132,
+      "detection_rate": 0.4311203319502075
+    },
+    {
+      "mode": "state",
+      "model": "rule_map",
+      "budget": 4.0,
+      "threshold": -69.33920944213881,
+      "false_alarms_per_hour": 1.3252577920495132,
+      "detection_rate": 0.4311203319502075
+    },
+    {
+      "mode": "state",
+      "model": "rule_map",
+      "budget": 6.0,
+      "threshold": -69.33920944213881,
+      "false_alarms_per_hour": 1.3252577920495132,
+      "detection_rate": 0.4311203319502075
+    },
+    {
+      "mode": "state",
+      "model": "rule_slope",
+      "budget": 0.25,
+      "threshold": -38.27251052856445,
+      "false_alarms_per_hour": 0.2336820017168474,
+      "detection_rate": 0.046473029045643155
+    },
+    {
+      "mode": "state",
+      "model": "rule_slope",
+      "budget": 0.5,
+      "threshold": -10.786641235351562,
+      "false_alarms_per_hour": 0.49014932332898825,
+      "detection_rate": 0.07925311203319502
+    },
+    {
+      "mode": "state",
+      "model": "rule_slope",
+      "budget": 1.0,
+      "threshold": 4.711221389770506,
+      "false_alarms_per_hour": 0.9972551637893577,
+      "detection_rate": 0.14232365145228215
+    },
+    {
+      "mode": "state",
+      "model": "rule_slope",
+      "budget": 2.0,
+      "threshold": 2.7626795673370363,
+      "false_alarms_per_hour": 1.982852722050891,
+      "detection_rate": 0.22946058091286306
+    },
+    {
+      "mode": "state",
+      "model": "rule_slope",
+      "budget": 4.0,
+      "threshold": 1.0584727334976196,
+      "false_alarms_per_hour": 3.9757733761485397,
+      "detection_rate": 0.362655601659751
+    },
+    {
+      "mode": "state",
+      "model": "rule_slope",
+      "budget": 6.0,
+      "threshold": 0.14790390901267506,
+      "false_alarms_per_hour": 5.189224133363008,
+      "detection_rate": 0.4091286307053942
+    },
+    {
+      "mode": "state",
+      "model": "lr_map",
+      "budget": 0.25,
+      "threshold": 0.3632018681543914,
+      "false_alarms_per_hour": 0.21407602878368784,
+      "detection_rate": 0.09336099585062241
+    },
+    {
+      "mode": "state",
+      "model": "lr_map",
+      "budget": 0.5,
+      "threshold": 0.27340628394921956,
+      "false_alarms_per_hour": 0.46948356807511743,
+      "detection_rate": 0.1829875518672199
+    },
+    {
+      "mode": "state",
+      "model": "lr_map",
+      "budget": 1.0,
+      "threshold": 0.14950513023338108,
+      "false_alarms_per_hour": 0.9628122383662396,
+      "detection_rate": 0.26224066390041495
+    },
+    {
+      "mode": "state",
+      "model": "lr_map",
+      "budget": 2.0,
+      "threshold": 0.14476099605161213,
+      "false_alarms_per_hour": 1.0025540753929143,
+      "detection_rate": 0.26265560165975105
+    },
+    {
+      "mode": "state",
+      "model": "lr_map",
+      "budget": 4.0,
+      "threshold": 0.14476099605161213,
+      "false_alarms_per_hour": 1.0025540753929143,
+      "detection_rate": 0.26265560165975105
+    },
+    {
+      "mode": "state",
+      "model": "lr_map",
+      "budget": 6.0,
+      "threshold": 0.14476099605161213,
+      "false_alarms_per_hour": 1.0025540753929143,
+      "detection_rate": 0.26265560165975105
+    }
+  ],
+  "oracle_fixed": {
+    "n_events": 2410,
+    "n_detected": 1771,
+    "detection_rate": 0.7348547717842324,
+    "n_alarms": 1469,
+    "alarms_per_hour": 0.7784101145624689,
+    "n_unalertable": 639,
+    "unalertable_fraction": 0.2651452282157676,
+    "median_lead_min": 4.6,
+    "monitoring_hours": 1887.1799999999998
+  },
+  "seconds_per_sweep_point": {
+    "mean": 0.03106582115340984,
+    "max": 0.13388514518737793,
+    "n_points": 2412
+  },
+  "gates": [
+    {
+      "check": "T1",
+      "name": "考试份没被碰：分数表里的病例一个都不属于考试份的病人",
+      "passed": true,
+      "detail": {
+        "调参份病人数": 507,
+        "与考试份病人重合": 0
+      }
+    },
+    {
+      "check": "S1",
+      "name": "分数表的行与特征表调参份逐行对应",
+      "passed": true,
+      "detail": {
+        "分数表行数": 195591,
+        "调参份行数": 195591
+      }
+    },
+    {
+      "check": "S3",
+      "name": "两个规则选手的分数就是定义里那两列（含缺失位置一致）",
+      "passed": true,
+      "detail": {
+        "score_rule_map 最大差": 0.0,
+        "score_rule_slope 最大差": 0.0,
+        "缺失位置与来源列一致": true,
+        "MAP_w60_mean 缺失行数": 171
+      }
+    },
+    {
+      "check": "Q1",
+      "name": "扫描点齐全（每对逻辑/选手 401 个分位点 ∪ 全部触发，去重后成一条升序轨迹）",
+      "passed": true,
+      "detail": {
+        "点数": {
+          "fixed|rule_map": 402,
+          "fixed|rule_slope": 402,
+          "fixed|lr_map": 402,
+          "state|rule_map": 402,
+          "state|rule_slope": 402,
+          "state|lr_map": 402
+        },
+        "相邻扫描点的最小间隔": {
+          "fixed|rule_map": 0.0666656494140625,
+          "fixed|rule_slope": 0.008653695061803107,
+          "fixed|lr_map": 7.935436135667918e-05,
+          "state|rule_map": 0.0666656494140625,
+          "state|rule_slope": 0.008653695061803107,
+          "state|lr_map": 7.935436135667918e-05
+        }
+      }
+    },
+    {
+      "check": "C0",
+      "name": "每个（逻辑, 选手, 预算）的实际误报/小时都不超过预算",
+      "passed": true,
+      "detail": {
+        "超预算的组合": []
+      }
+    },
+    {
+      "check": "C0b",
+      "name": "预算放宽时「抓到的事件数」单调不降（新定线规则的直接结果）",
+      "passed": true,
+      "detail": {
+        "不单调的组合": [],
+        "检出数": {
+          "fixed|rule_map": [
+            139,
+            451,
+            931,
+            1009,
+            1009,
+            1009
+          ],
+          "fixed|rule_slope": [
+            59,
+            151,
+            329,
+            551,
+            767,
+            945
+          ],
+          "fixed|lr_map": [
+            252,
+            509,
+            778,
+            1002,
+            1014,
+            1014
+          ],
+          "state|rule_map": [
+            158,
+            436,
+            923,
+            1039,
+            1039,
+            1039
+          ],
+          "state|rule_slope": [
+            112,
+            191,
+            343,
+            553,
+            874,
+            986
+          ],
+          "state|lr_map": [
+            225,
+            441,
+            632,
+            633,
+            633,
+            633
+          ]
+        }
+      }
+    },
+    {
+      "check": "Q2",
+      "name": "扫描表的 is_budget_point 与预算点选出的阈值一一对应",
+      "passed": true,
+      "detail": {
+        "不一致": []
+      }
+    },
+    {
+      "check": "X1",
+      "name": "警报时刻：主流程与逐格朴素实现一致（两种逻辑、随机 90 组）",
+      "passed": true,
+      "detail": {
+        "比对组数": 90,
+        "不一致": []
+      }
+    },
+    {
+      "check": "L0",
+      "name": "每条提前量都在 1–300 秒内",
+      "passed": true,
+      "detail": {
+        "记录数": 22809,
+        "范围": [
+          1.0,
+          300.0
+        ]
+      }
+    },
+    {
+      "check": "E0",
+      "name": "逐病例表里的事件总数等于调参份事件总数",
+      "passed": true,
+      "detail": {
+        "不一致": [],
+        "事件总数": 2410
+      }
+    },
+    {
+      "check": "O2",
+      "name": "理论上界：逐病例的检出数不超过该例事件数；没有事件的病例不报警",
+      "passed": true,
+      "detail": {
+        "越界的病例数": 0,
+        "没有事件的病例数": 87,
+        "这些病例上的警报数": 0,
+        "逐病例检出合计": 1771,
+        "事件合计": 2410
+      }
+    },
+    {
+      "check": "B5",
+      "name": "防呆门：「血压规则」（固定型）在每小时 6 次误报的预算下，调参份检出率 ≥ 30%",
+      "passed": true,
+      "detail": {
+        "rule_map 固定型 预算 6 的检出率": 0.4187,
+        "门槛": 0.3
+      }
+    },
+    {
+      "check": "L1x",
+      "name": "「仅血压的逻辑回归」：换一套代码（sklearn Pipeline）复算，调参份分数一致",
+      "passed": true,
+      "detail": {
+        "最大绝对差": 8.915798654918206e-12,
+        "门槛": 1e-06
+      }
+    },
+    {
+      "check": "G6",
+      "name": "四张图存在且是有效的 PNG",
+      "passed": true,
+      "detail": {
+        "应到": 4,
+        "有问题的": []
+      }
+    }
+  ],
+  "all_passed": true,
+  "elapsed_seconds": 91.6
+}

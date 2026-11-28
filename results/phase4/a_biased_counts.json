@@ -1,0 +1,16 @@
+{
+  "val": {
+    "n_rows": 195591,
+    "n_pos": 11714,
+    "n_rows_biased": 56456,
+    "n_pos_biased": 11714,
+    "n_neg_biased": 44742
+  },
+  "test": {
+    "n_rows": 201333,
+    "n_pos": 11174,
+    "n_rows_biased": 56279,
+    "n_pos_biased": 11174,
+    "n_neg_biased": 45105
+  }
+}

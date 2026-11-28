@@ -1,0 +1,7 @@
+split,model,n_alarms,n_true,n_false,n_quick_retrigger,n_quick_retrigger_false,share_quick_retrigger_of_false,median_state_duration_sec,median_gap_since_prev_release_sec,n_missed_in_hold
+val,gbt_main,4239,1390,2849,1462,948,0.33274833274833276,60.0,210.0,437
+val,lr_map,2489,597,1892,422,307,0.16226215644820297,150.0,660.0,683
+val,rule_map,3493,992,2501,703,516,0.20631747301079567,150.0,390.0,483
+test,gbt_main,4196,1355,2841,1478,995,0.35022879267863427,60.0,210.0,310
+test,lr_map,2401,553,1848,405,299,0.1617965367965368,150.0,690.0,554
+test,rule_map,3423,958,2465,716,520,0.21095334685598377,120.0,390.0,365

@@ -1,0 +1,233 @@
+{
+  "summary": {
+    "version": "1.0",
+    "time": "2026-11-27 10:21:23",
+    "rows": 1307104,
+    "columns": 145,
+    "cases": 3508,
+    "subjects": 3376,
+    "positive_rate": 0.0581,
+    "rows_by_split": {
+      "train": 910180,
+      "test": 201333,
+      "val": 195591
+    },
+    "positive_rate_by_split": {
+      "test": 0.0555,
+      "train": 0.0583,
+      "val": 0.0599
+    },
+    "density_full": {
+      "train": {
+        "cases": 2437,
+        "events": 10829,
+        "hours": 8830.2,
+        "events_per_hour": 1.2264
+      },
+      "val": {
+        "cases": 538,
+        "events": 2410,
+        "hours": 1887.2,
+        "events_per_hour": 1.277
+      },
+      "test": {
+        "cases": 533,
+        "events": 2196,
+        "hours": 1933.3,
+        "events_per_hour": 1.1359
+      }
+    },
+    "density_rows": {
+      "train": {
+        "cases": 2437,
+        "events": 10829,
+        "hours": 8830.2,
+        "events_per_hour": 1.2264
+      },
+      "val": {
+        "cases": 538,
+        "events": 2410,
+        "hours": 1887.2,
+        "events_per_hour": 1.277
+      },
+      "test": {
+        "cases": 533,
+        "events": 2196,
+        "hours": 1933.3,
+        "events_per_hour": 1.1359
+      }
+    },
+    "failed_gates": [],
+    "all_passed": true,
+    "seconds": 32.7
+  },
+  "gates": [
+    {
+      "gate": "G1",
+      "name": "切分",
+      "passed": true,
+      "detail": {
+        "跨集的病人数": 0,
+        "三份两两交集": {
+          "train∩val": 0,
+          "train∩test": 0,
+          "val∩test": 0
+        },
+        "每份都是 splits.json 的子集": true,
+        "不在任何一份里的病人数": 0,
+        "splits.json 病人数": 3376,
+        "seed_used": 2026
+      }
+    },
+    {
+      "gate": "G2",
+      "name": "密度",
+      "passed": true,
+      "detail": {
+        "全部 3,508 例口径": {
+          "train": 1.2264,
+          "val": 1.277,
+          "test": 1.1359
+        },
+        "只算有行的病例口径": {
+          "train": 1.2264,
+          "val": 1.277,
+          "test": 1.1359
+        },
+        "明细（全部口径）": {
+          "train": {
+            "cases": 2437,
+            "events": 10829,
+            "hours": 8830.2,
+            "events_per_hour": 1.2264
+          },
+          "val": {
+            "cases": 538,
+            "events": 2410,
+            "hours": 1887.2,
+            "events_per_hour": 1.277
+          },
+          "test": {
+            "cases": 533,
+            "events": 2196,
+            "hours": 1933.3,
+            "events_per_hour": 1.1359
+          }
+        },
+        "有行的病例数": 3508,
+        "小样本模式：只判第一个口径": false,
+        "要求区间": [
+          1.0,
+          1.4
+        ]
+      }
+    },
+    {
+      "gate": "G3",
+      "name": "行数",
+      "passed": true,
+      "detail": {
+        "行数": 1307104,
+        "门槛": 1000000,
+        "列数": 145,
+        "小样本模式不判": false
+      }
+    },
+    {
+      "gate": "G4",
+      "name": "独立重算",
+      "passed": true,
+      "detail": {
+        "抽样行数": 60,
+        "全部一致的列数/行": 17,
+        "逐项一致的行数": 60,
+        "有不一致的行数": 0,
+        "不一致明细": [],
+        "比对列": [
+          "MAP_w60_mean",
+          "MAP_w300_min",
+          "MAP_w600_std",
+          "MAP_w600_slope",
+          "HR_w600_slope",
+          "SBP_w300_slope",
+          "MAP_below70_sec_w600",
+          "MAP_missing_frac_w600",
+          "PP_w300_mean",
+          "MAP_baseline",
+          "MAP_minus_baseline_w300",
+          "MAP_valid_upto_t",
+          "MAP_w60_std",
+          "HR_w60_mean",
+          "ETCO2_w300_slope",
+          "SPO2_w180_min",
+          "BT_w600_mean"
+        ]
+      }
+    },
+    {
+      "gate": "G6b",
+      "name": "排除规则与结构",
+      "passed": true,
+      "detail": {
+        "标签只有 0/1": true,
+        "重复的 (caseid,t_sec)": 0,
+        "时刻在 600 秒起每 30 秒格点": true,
+        "正例率": 0.0581,
+        "要求正例率区间": [
+          0.01,
+          0.3
+        ],
+        "split 取值": [
+          "test",
+          "train",
+          "val"
+        ],
+        "抽样行输入窗 MAP 有效秒数最小值": 600,
+        "抽样行之后剩余 MAP 有效秒数最小值": 493,
+        "每份行数": {
+          "train": 910180,
+          "test": 201333,
+          "val": 195591
+        }
+      }
+    },
+    {
+      "gate": "G5",
+      "name": "缺失",
+      "passed": true,
+      "detail": {
+        "超过 30% 的列（白名单外）": {},
+        "缺失最多的 10 列": {
+          "BT_w60_min": 0.136,
+          "BT_w60_std": 0.1359,
+          "BT_w60_mean": 0.1359,
+          "BT_w60_slope": 0.1359,
+          "BT_w180_min": 0.127,
+          "BT_w180_std": 0.127,
+          "BT_w180_slope": 0.127,
+          "BT_w180_mean": 0.127,
+          "BT_w300_min": 0.1195,
+          "BT_w300_slope": 0.1195
+        },
+        "白名单列的缺失率": {
+          "asa": 0.0222,
+          "minutes_since_anestart": 0.0
+        },
+        "检查的列数": 134
+      }
+    },
+    {
+      "gate": "E1",
+      "name": "事件总数",
+      "passed": true,
+      "detail": {
+        "重算事件总数": 15435,
+        "任务包给的数": 15435,
+        "是否全量": true,
+        "小样本模式不判": false,
+        "与 event_summary 不一致的病例数": 0,
+        "前 5 例": []
+      }
+    }
+  ]
+}
