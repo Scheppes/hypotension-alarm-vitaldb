@@ -1,10 +1,176 @@
 {
   "task": "第 5b 期 · 仓库整理与复现",
   "acceptance_script": "任务包/验收_第5b期.py (V1.0, 2026-11-28)",
-  "note": "交差前的自检记录。门的结果以最后一次运行为准；两次运行都列在这里。",
-  "runs": [
+  "note": "交差前的自检记录。final_run 是最终版仓库上的那一次；earlier_runs 里留了过程中的两次，用来说明为什么会看到 W 的两副面孔。",
+  "final_run": {
+    "when": "2026-11-29 00:43:24",
+    "exit_code": 1,
+    "failed_gates": [
+      "W",
+      "J",
+      "D"
+    ],
+    "gates": [
+      {
+        "gate": "X0",
+        "name": "复用的第 4 期、第 5a 期验收脚本是发出时的那两份（sha256 前 12 位 14eab9e04e25、6d905f8b7b17）",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "gate": "F",
+        "name": "交付清单里的文件都在；LICENSE 是 MIT；发布步骤文件与 4.12 逐字相同",
+        "passed": true,
+        "detail": {
+          "缺的": []
+        }
+      },
+      {
+        "gate": "X",
+        "name": "第 4 期起冻结的 58 个文件里，除五个允许改的之外（4 个）一个字节都没变（核 54 个）",
+        "passed": true,
+        "detail": {
+          "核对的文件数": 54,
+          "变了的": []
+        }
+      },
+      {
+        "gate": "G",
+        "name": "本地 git 仓库：分支 main、工作区干净、至少一个提交；被跟踪的文件 = 仓库里的文件（去掉约定不跟踪的几类）；没有超过 95 MB 的文件",
+        "passed": true,
+        "detail": {
+          "被跟踪的文件数": 113
+        }
+      },
+      {
+        "gate": "K",
+        "name": "被跟踪的文本文件里没有密码、密钥一类的字样；README 里没有汉字",
+        "passed": true,
+        "detail": {
+          "可疑的字样": [],
+          "README 里的汉字": []
+        }
+      },
+      {
+        "gate": "R",
+        "name": "README：九个二级标题按顺序、逐字原句都在、结果表六行的数字与冻结文件一致、layout 表里的路径都存在",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "gate": "P",
+        "name": "requirements.txt 六个包的版本 = 本机已装版本，首行注释含 3.13.14；复现记录里的 packages 也是",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "gate": "A",
+        "name": "署名表九项；六个软件包的许可证名与本机包元数据一致",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "gate": "Z",
+        "name": "验收脚本自己一列一列重算特征表指纹，与 data/features_fingerprint.json 一致",
+        "passed": true,
+        "detail": {
+          "行数": 1307104,
+          "列数": 145,
+          "指纹": "ea6ea31e62663ffc"
+        }
+      },
+      {
+        "gate": "E",
+        "name": "src/00b_event_summary.py 的产物与 vitaldb\\event_summary.csv 逐字节相同",
+        "passed": true,
+        "detail": {
+          "返回码": 0,
+          "逐字节相同": true
+        }
+      },
+      {
+        "gate": "W",
+        "name": "src/00_fetch_vitaldb.py --only 十个病例：每个产物与 vitaldb\\cases\\ 里的逐字节相同（要联网）",
+        "passed": false,
+        "detail": {
+          "返回码": 0,
+          "没下出来的": [
+            1,
+            160,
+            349,
+            527
+          ],
+          "和原始文件不一样的": [],
+          "动了原始文件的": [],
+          "说明": "网络不通"
+        }
+      },
+      {
+        "gate": "J",
+        "name": "全新环境复现的记录与证据目录对得上",
+        "passed": false,
+        "detail": {
+          "dirty_files 里不该变的": [
+            "data/data_dictionary.md",
+            "demo/index.html",
+            "results/phase4/a_split_case.json"
+          ],
+          "证据 demo_index.html": "与主仓库的 repo/demo/index.html 不逐字节相同",
+          "证据 features_fingerprint.json": "与主仓库的 repo/data/features_fingerprint.json 不逐字节相同",
+          "git_status.txt 里不该变的": [
+            "data/data_dictionary.md",
+            "demo/index.html",
+            "results/phase4/a_split_case.json"
+          ]
+        }
+      },
+      {
+        "gate": "Y",
+        "name": "放大图在、是 1920×1080；画图脚本只读四张冻结汇总表",
+        "passed": true,
+        "detail": {
+          "图的大小（宽、高）": [
+            1920,
+            1080
+          ],
+          "四张之外的文件名": [],
+          "不许出现的字样": []
+        }
+      },
+      {
+        "gate": "D",
+        "name": "第 5a 期验收脚本对改过的演示页仍然通过（它的 X 门只允许因为 README.md、requirements.txt、.gitignore 变了而不过）",
+        "passed": false,
+        "detail": {
+          "第 5a 期退出码": 1,
+          "它没过的门": [
+            "X"
+          ],
+          "它的 X 门里变了的冻结文件": [
+            ".gitignore",
+            "README.md",
+            "requirements.txt",
+            "src/04_fix_two_cases.py"
+          ]
+        }
+      },
+      {
+        "gate": "O",
+        "name": "run_all.py --help 和 --check 都退出码 0，而且不写任何文件（跑前跑后 git status 都是空的、仓库里的文件一个没变）",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "gate": "M",
+        "name": "（只报告、不设门）人工门：总指挥看 README 排版和放大图",
+        "passed": true,
+        "detail": {}
+      }
+    ]
+  },
+  "earlier_runs": [
     {
-      "when": "2026-11-28T23:40:00",
+      "when": "2026-11-28T23:40",
       "exit_code": 1,
       "failed_gates": [
         "F",
@@ -13,16 +179,49 @@
         "D"
       ],
       "why": {
-        "F": "reports/phase5b_checks.json 与 reports/phase5b_report.md 当时还没写",
-        "W": "十个病例里有三个在传输中途断开（SSL: UNEXPECTED_EOF_WHILE_READING）；随后给下载加了重试",
+        "F": "reports/phase5b_checks.json 与 phase5b_report.md 当时还没写",
+        "W": "十个病例里三个 SSL 中途断开；随后给下载加了 3 次重试",
         "J": "见 phase5b_report.md 第 3 节",
         "D": "第 5a 期的 X 门把 src/04_fix_two_cases.py 也算成变了的冻结文件"
       }
+    },
+    {
+      "when": "2026-11-29T00:20",
+      "exit_code": 1,
+      "failed_gates": [
+        "W"
+      ],
+      "why": {
+        "W": "命令行单独重跑同一条下载命令，8/10 中途断开，第二遍补跑仍失败——链路在那段时间整体变差"
+      }
     }
   ],
+  "phase5a": {
+    "before_readme_requirements_gitignore": {
+      "exit_code": 0,
+      "gates": 11,
+      "note": "改完演示页之后、改 README/requirements/.gitignore 与 src/04 之前"
+    },
+    "after_everything": {
+      "exit_code": 1,
+      "failed_gates": [
+        "X"
+      ],
+      "changed_frozen_files": [
+        ".gitignore",
+        "README.md",
+        "requirements.txt",
+        "src/04_fix_two_cases.py"
+      ]
+    }
+  },
   "self_checks": {
     "features_fingerprint_matches_acceptance_implementation": true,
-    "event_summary_byte_identical_to_vitaldb_copy": true,
+    "features_fingerprint_sha256": "ea6ea31e62663ffc577c2d317156baf604a0674bf5ac6aa15fe5a30bb23e34cc",
+    "event_summary_byte_identical_to_vitaldb_copy": {
+      "same": true,
+      "bytes": 95948
+    },
     "fetch_ten_cases_byte_identical": {
       "cases": [
         1,
@@ -37,19 +236,30 @@
         1527
       ],
       "all_equal": true,
-      "seconds": 261.5
+      "seconds": 261.5,
+      "when": "2026-11-28T21:17",
+      "note": "手工跑的同一条命令；验收时链路变差，见 final_run 的 W"
     },
     "readme_checked_with_acceptance_checker": true,
     "attribution_checked_with_acceptance_checker": true,
-    "demo_regenerated_twice_identical": true,
+    "demo_regenerated_twice_identical": {
+      "bytes": 562072,
+      "sha256": "468c4ef6bb96acbd381c188db99c95f3a8bb9b0da4afc97c132be158e653967e"
+    },
     "zoom_png_size": [
       1920,
       1080
     ],
     "frozen_files_changed_except_allowed": [],
-    "phase5a_before_readme_requirements_gitignore": {
-      "exit_code": 0,
-      "gates": 11
-    }
+    "reproduction": {
+      "commit": "a257edc",
+      "steps": 20,
+      "all_zero": true,
+      "compute_seconds": 681.8,
+      "features_fingerprint_ok": true,
+      "test_record_match": true,
+      "unexpected_changes": 0
+    },
+    "acceptance_script_unmodified": true
   }
 }
