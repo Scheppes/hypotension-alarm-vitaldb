@@ -8,8 +8,7 @@ feature table, phase-1 checks, the two dirty-case repairs, the alarm self-test,
 the three comparators, the main model, the held-out evaluation, the two audits,
 the demo page and the zoom figure - and then checks that nothing unexpected
 changed in the working tree. The fingerprint of the rebuilt feature table is
-compared column by column with the shipped one and then written back with the
-same writer (it is the same content; this just proves it is reproducible).
+compared with the shipped one column by column.
 
 Where to run it
 ---------------
@@ -268,10 +267,7 @@ def step_fingerprint():
         for b in bad[:10]:
             pg("    - " + b)
     else:
-        # Same content: rewrite the shipped file with the same writer, so the
-        # repository now holds a fingerprint computed from the table just built.
-        ref_path.write_text(json.dumps(mine, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-        pg("  fingerprint OK: %d rows x %d columns, sha256 %s (file regenerated)"
+        pg("  fingerprint OK: %d rows x %d columns, sha256 %s"
            % (mine["n_rows"], mine["n_cols"], mine["sha256"][:16]))
     return (0 if not bad else 1), round(time.time() - t0, 1), (not bad), bad
 
