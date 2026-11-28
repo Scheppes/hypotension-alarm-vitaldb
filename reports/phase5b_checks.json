@@ -1,0 +1,55 @@
+{
+  "task": "第 5b 期 · 仓库整理与复现",
+  "acceptance_script": "任务包/验收_第5b期.py (V1.0, 2026-11-28)",
+  "note": "交差前的自检记录。门的结果以最后一次运行为准；两次运行都列在这里。",
+  "runs": [
+    {
+      "when": "2026-11-28T23:40:00",
+      "exit_code": 1,
+      "failed_gates": [
+        "F",
+        "W",
+        "J",
+        "D"
+      ],
+      "why": {
+        "F": "reports/phase5b_checks.json 与 reports/phase5b_report.md 当时还没写",
+        "W": "十个病例里有三个在传输中途断开（SSL: UNEXPECTED_EOF_WHILE_READING）；随后给下载加了重试",
+        "J": "见 phase5b_report.md 第 3 节",
+        "D": "第 5a 期的 X 门把 src/04_fix_two_cases.py 也算成变了的冻结文件"
+      }
+    }
+  ],
+  "self_checks": {
+    "features_fingerprint_matches_acceptance_implementation": true,
+    "event_summary_byte_identical_to_vitaldb_copy": true,
+    "fetch_ten_cases_byte_identical": {
+      "cases": [
+        1,
+        160,
+        349,
+        527,
+        699,
+        855,
+        1025,
+        1190,
+        1347,
+        1527
+      ],
+      "all_equal": true,
+      "seconds": 261.5
+    },
+    "readme_checked_with_acceptance_checker": true,
+    "attribution_checked_with_acceptance_checker": true,
+    "demo_regenerated_twice_identical": true,
+    "zoom_png_size": [
+      1920,
+      1080
+    ],
+    "frozen_files_changed_except_allowed": [],
+    "phase5a_before_readme_requirements_gitignore": {
+      "exit_code": 0,
+      "gates": 11
+    }
+  }
+}

@@ -11,7 +11,7 @@
   },
   "clone_path": "C:\\Users\\WANG\\AppData\\Local\\Temp\\repro5b\\repo",
   "data_path": "C:\\Users\\WANG\\AppData\\Local\\Temp\\repro5b\\vitaldb",
-  "clone_commit": "d1e4f0111e67c148fdad159683f0f25f1fdb0185",
+  "clone_commit": "a257edcf668430a551fb8cda2b6bc548b521f362",
   "steps": [
     {
       "name": "git clone",
@@ -36,72 +36,72 @@
     {
       "name": "00_fetch_vitaldb",
       "returncode": 0,
-      "seconds": 2.6
+      "seconds": 3.7
     },
     {
       "name": "00b_event_summary",
       "returncode": 0,
-      "seconds": 73.2
+      "seconds": 67.9
     },
     {
       "name": "01_split_patients",
       "returncode": 0,
-      "seconds": 2.3
+      "seconds": 1.6
     },
     {
       "name": "02_build_features",
       "returncode": 0,
-      "seconds": 201.9
+      "seconds": 176.6
     },
     {
       "name": "03_check_phase1",
       "returncode": 0,
-      "seconds": 37.9
+      "seconds": 41.7
     },
     {
       "name": "04_fix_two_cases",
       "returncode": 0,
-      "seconds": 1.4
+      "seconds": 2.0
     },
     {
       "name": "05_alarm_sim --selftest",
       "returncode": 0,
-      "seconds": 0.6
+      "seconds": 0.7
     },
     {
       "name": "06_baselines",
       "returncode": 0,
-      "seconds": 75.7
+      "seconds": 74.9
     },
     {
       "name": "07_phase3_train",
       "returncode": 0,
-      "seconds": 176.4
+      "seconds": 161.7
     },
     {
       "name": "fingerprint",
       "returncode": 0,
-      "seconds": 5.3
+      "seconds": 5.6
     },
     {
       "name": "07_phase3_test (re-derive)",
       "returncode": 0,
-      "seconds": 9.1
+      "seconds": 9.5
     },
     {
       "name": "08a_phase4_audit",
       "returncode": 0,
-      "seconds": 101.6
+      "seconds": 105.1
     },
     {
       "name": "08b_phase4_audit",
       "returncode": 0,
-      "seconds": 28.6
+      "seconds": 25.1
     },
     {
       "name": "09_demo_page",
       "returncode": 0,
-      "seconds": 2.5
+      "seconds": 2.3
     },
     {
       "name": "11_zoom_figure",
@@ -111,7 +111,7 @@
     {
       "name": "wrap-up",
       "returncode": 0,
-      "seconds": 0.7
+      "seconds": 1.1
     }
   ],
   "features_fingerprint_ok": true,
@@ -131,7 +131,7 @@
     "results/phase4/a_split_case.json"
   ],
   "untracked_not_ignored": [],
-  "compute_seconds": 722.0,
-  "created_at": "2026-11-28T22:16:51",
-  "notes": "The virtual environment and the copy of the raw data were created once in this session (pip used the aliyun PyPI mirror because the direct PyPI download averaged about 26 KB/s); the repository was re-cloned from the final commit before this run. All 16 pipeline steps returned 0."
+  "compute_seconds": 681.8,
+  "created_at": "2026-11-29T00:37:25",
+  "notes": "The virtual environment and the copy of the raw data were created once in this session (pip used the aliyun PyPI mirror because a direct PyPI download averaged about 26 KB/s); the repository was re-cloned from the final commit before this run. All 16 pipeline steps returned 0."
 }

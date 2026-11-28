@@ -79,7 +79,7 @@ python run_all.py
 
 `--check` only looks: it verifies the Python and package versions, counts the raw CSV files and reports free disk space. The full run downloads what is missing (existing files are skipped), rebuilds every table and figure, and compares the feature-table fingerprint and the held-out record with the shipped ones.
 
-After the download the computation takes about 12 minutes on the machine that produced the reported numbers.
+After the download the computation takes about 11 minutes on the machine that produced the reported numbers.
 
 Every shipped table is regenerated and must stay byte-identical; the held-out numbers are re-derived and must match the shipped record.
 

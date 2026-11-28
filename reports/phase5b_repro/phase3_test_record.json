@@ -1,8 +1,8 @@
 {
-  "run_time": "2026-11-28T22:14:03",
+  "run_time": "2026-11-29T00:34:48",
   "script": "src/07_phase3_test.py",
-  "model_sha256": "10b6686b6d63892ad2579f82cd7664ce205a764a444a82bc7f83e2a76ee20856",
-  "frozen_sha256": "1c771995061137651dd57dd3db7027befcf6379f624b000efd2c336a9820950d",
+  "model_sha256": "aaf9f892653b7173be895c892bd48acebcf98e0c9625fe3190e0d917bd18c476",
+  "frozen_sha256": "3169773a250c9627ccf7f9dded5a529265363b4f3ca7290f532fec4c51ac2646",
   "n_rows": 201333,
   "n_cases": 533,
   "n_subjects": 506,
