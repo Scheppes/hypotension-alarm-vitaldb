@@ -39,9 +39,11 @@ Usage (from the repository root)
     python src/00_fetch_vitaldb.py --jobs 4       # how many cases to download at once
 
 Cases are independent, so the loop keeps a few downloads in flight (``--jobs``,
-default 4). Everything inside one case is exactly what the original script did.
-The single-stream download rate we measured is about 240 KB/s, and four streams
-together reach about 600 KB/s, which is why the default is above 1.
+default 2). Everything inside one case is exactly what the original script did.
+A single stream moves 240-800 KB/s depending on the time of day; four streams do
+reach about 600 KB/s but on this link the CDN drops one of them every few
+seconds (SSL EOF), so the default is deliberately low: ten test cases with four
+streams lost four of them, the same ten with two streams all arrived in 358 s.
 
 ``--only`` and ``--out`` exist for the acceptance tests (a handful of cases
 written to a scratch directory); they are not needed for a normal run.
@@ -164,7 +166,7 @@ def main():
     ap.add_argument("--start", type=int, default=0, help="start at this position in the case list")
     ap.add_argument("--only", default="", help="comma-separated case ids to process (testing only)")
     ap.add_argument("--out", default="", help="write the CSVs here instead of the config folder (testing only)")
-    ap.add_argument("--jobs", type=int, default=4, help="how many cases to download at once (default 4)")
+    ap.add_argument("--jobs", type=int, default=2, help="how many cases to download at once (default 2)")
     args = ap.parse_args()
 
     out_dir = args.out or None

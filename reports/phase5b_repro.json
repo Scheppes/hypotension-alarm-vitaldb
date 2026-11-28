@@ -133,5 +133,5 @@
   "untracked_not_ignored": [],
   "compute_seconds": 681.8,
   "created_at": "2026-11-29T00:37:25",
-  "notes": "The virtual environment and the copy of the raw data were created once in this session (pip used the aliyun PyPI mirror because a direct PyPI download averaged about 26 KB/s); the repository was re-cloned from the final commit before this run. All 16 pipeline steps returned 0."
+  "notes": "The virtual environment and the copy of the raw data were created once in this session (pip used the aliyun PyPI mirror because a direct PyPI download averaged about 26 KB/s); the repository was re-cloned from the final commit before this run. All 16 pipeline steps returned 0. After this run the default --jobs of src/00_fetch_vitaldb.py was lowered from 4 to 2 (four parallel streams get dropped by the CDN on this link: 4 of 10 test cases failed, the same 10 with two streams all arrived byte-identical in 358 s). No step of the pipeline downloads anything in this clone - every CSV was skipped - so the recorded evidence is unaffected."
 }
