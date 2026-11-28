@@ -104,43 +104,58 @@ def target_cases(cache_path=None):
     return ids
 
 
-def fetch_one(cid, out_dir=None):
+def fetch_one(cid, out_dir=None, attempts=3):
     """Download, clean and write one case. Returns a short status string.
 
     Skips a case when its CSV already exists and is larger than 200 bytes (that
     is how an interrupted run resumes). ``out_dir`` defaults to the cases folder
     from ``config.py``; the skip test looks in the same folder it writes to.
+
+    A transfer that dies halfway (``SSL: UNEXPECTED_EOF_WHILE_READING`` happens on
+    a slow link) is retried, up to ``attempts`` times; any half-written CSV is
+    deleted first so the next attempt cannot "skip" a broken file. The original
+    script had no retry - it relied on being re-run.
     """
     cases = Path(out_dir) if out_dir is not None else Path(C.CASES_DIR)
     cases.mkdir(parents=True, exist_ok=True)
     out_csv = os.path.join(cases, "%d.csv" % cid)
     if os.path.exists(out_csv) and os.path.getsize(out_csv) > 200:
         return "skip"
-    try:
-        # Download into memory and parse there (no temporary files to clean up).
-        data = get("https://api.vitaldb.net/%d.parquet" % cid)
-        df = pd.read_parquet(io.BytesIO(data))
-        del data
-        sub = df[df["tname"].isin(TRACKS)][["dt", "tname", "nval"]].dropna()
-        if sub.empty:
-            return "empty"
-        t0 = float(df["dt"].min())
-        sub = sub.assign(sec=((sub["dt"] - t0).round()).astype(int))
-        wide = sub.pivot_table(index="sec", columns="tname", values="nval", aggfunc="last")
-        wide = wide.reindex(range(int(wide.index.min()), int(wide.index.max()) + 1))
-        # Drop impossible values first, then fill short gaps only.
-        for col, (lo, hi) in LIMITS.items():
-            if col in wide.columns:
-                s = wide[col]
-                wide[col] = s.where((s >= lo) & (s <= hi))
-        wide = wide.ffill(limit=120)
-        wide.index.name = "sec"
-        # Keep the writer arguments exactly as in the original: the text format
-        # (line endings, float layout) is part of what the tests compare.
-        wide.to_csv(out_csv, float_format="%.3f")
-        return "ok %d rows" % len(wide)
-    except Exception as e:
-        return "err " + str(e)[:60]
+    last = None
+    for k in range(attempts):
+        try:
+            # Download into memory and parse there (no temporary files to clean up).
+            data = get("https://api.vitaldb.net/%d.parquet" % cid)
+            df = pd.read_parquet(io.BytesIO(data))
+            del data
+            sub = df[df["tname"].isin(TRACKS)][["dt", "tname", "nval"]].dropna()
+            if sub.empty:
+                return "empty"
+            t0 = float(df["dt"].min())
+            sub = sub.assign(sec=((sub["dt"] - t0).round()).astype(int))
+            wide = sub.pivot_table(index="sec", columns="tname", values="nval", aggfunc="last")
+            wide = wide.reindex(range(int(wide.index.min()), int(wide.index.max()) + 1))
+            # Drop impossible values first, then fill short gaps only.
+            for col, (lo, hi) in LIMITS.items():
+                if col in wide.columns:
+                    s = wide[col]
+                    wide[col] = s.where((s >= lo) & (s <= hi))
+            wide = wide.ffill(limit=120)
+            wide.index.name = "sec"
+            # Keep the writer arguments exactly as in the original: the text format
+            # (line endings, float layout) is part of what the tests compare.
+            wide.to_csv(out_csv, float_format="%.3f")
+            return "ok %d rows" % len(wide)
+        except Exception as e:
+            last = e
+            if os.path.exists(out_csv):
+                try:
+                    os.unlink(out_csv)
+                except OSError:
+                    pass
+            if k + 1 < attempts:
+                time.sleep(2)
+    return "err " + str(last)[:60]
 
 
 def main():
