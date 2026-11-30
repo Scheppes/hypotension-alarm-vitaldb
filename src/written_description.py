@@ -225,7 +225,7 @@ def main():
 
 TEMPLATE = r"""# Written description
 
-**Summary.** Intraoperative hypotension is common and harmful, and the threshold alarms on today's monitors are noisy and late. We built and openly evaluated an alarm that reads the last ten minutes of vital signs and predicts mean arterial pressure below 65 mmHg within the next five minutes. A gradient-boosted model and three simple comparators were trained on VitalDB, split by patient, and evaluated once on a held-out test set at thresholds frozen on a validation set. At low false-alarm budgets the model detects more events than any comparator; at the pre-specified primary budget of two false alarms per hour it does not separate from the best simple rule. We report the full cost curve, the failure modes, and an external check on another hospital database.
+**Summary.** Intraoperative hypotension is common and harmful, and today's threshold alarms are noisy and late. We built and evaluated an alarm that reads ten minutes of vital signs and predicts mean arterial pressure below 65 mmHg within the next five minutes. A gradient-boosted model and three simple comparators were trained on VitalDB, split by patient, and evaluated once on a held-out test set at thresholds frozen on a validation set. At low false-alarm budgets the model detects more events than any comparator; at the pre-specified budget of two false alarms per hour it does not separate from the best simple rule. We report the full cost curve, the failure modes, and an external check on another hospital database.
 
 ## The problem, and who has it
 
