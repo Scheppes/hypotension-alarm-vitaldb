@@ -26,7 +26,6 @@ Splits. The split is by patient, not by surgery: seventy, fifteen and fifteen pe
 
 Positioning. This is an independent reimplementation and extension of Yang HL et al., Br J Anaesth 2025;135(3):571-581 (PMID 40404499). We read only the published abstract; the full text and the authors' code were not consulted. We do not claim priority or novelty. Our contribution is a fully specified, reproducible evaluation at a fixed false-alarm budget, with the failure modes reported alongside the successes.
 
-
 ## Evaluation
 
 Metric. The primary metric is the event detection rate at a fixed false-alarm budget: among all hypotension events in the held-out test set, the fraction with an alarm in the 300 seconds before the event start, at a rule that produces no more than the stated number of false alarms per hour. We report six budgets. Confidence intervals are 95% bootstrap intervals from 1,000 resamples of patients, seed 2026. The test split was evaluated once, at the thresholds frozen on the validation split; no threshold was re-selected on test data.
@@ -36,13 +35,13 @@ Main result. Table 1 gives the test-set result. The best-comparator column is th
 Table 1. Detection on the held-out test set at six false-alarm budgets. Intervals are 95% bootstrap intervals over patients.
 
 | False-alarm budget (per hour) | Main model detected (%) | Actual false alarms per hour | Best comparator detected (%) | Gain (percentage points) | 95% interval for the gain |
-| ----------------------------- | ----------------------- | ---------------------------- | ---------------------------- | ------------------------ | ------------------------- |
-| 0.25                          | 25.32                   | 0.188                        | 10.61                        | +14.71                   | +12.11 to +17.44          |
-| 0.5                           | 36.98                   | 0.439                        | 19.40                        | +17.58                   | +14.77 to +20.38          |
-| 1                             | 44.22                   | 0.941                        | 37.98                        | +6.24                    | +4.29 to +8.56            |
-| 2                             | 44.13                   | 1.042                        | 43.17                        | +0.96                    | -0.62 to +2.48            |
-| 4                             | 44.13                   | 1.042                        | 42.71                        | +1.41                    | -0.30 to +2.97            |
-| 6                             | 44.13                   | 1.042                        | 42.71                        | +1.41                    | -0.30 to +2.97            |
+|---|---|---|---|---|---|
+| 0.25 | 25.32 | 0.188 | 10.61 | +14.71 | +12.11 to +17.44 |
+| 0.5 | 36.98 | 0.439 | 19.40 | +17.58 | +14.77 to +20.38 |
+| 1 | 44.22 | 0.941 | 37.98 | +6.24 | +4.29 to +8.56 |
+| 2 | 44.13 | 1.042 | 43.17 | +0.96 | -0.62 to +2.48 |
+| 4 | 44.13 | 1.042 | 42.71 | +1.41 | -0.30 to +2.97 |
+| 6 | 44.13 | 1.042 | 42.71 | +1.41 | -0.30 to +2.97 |
 
 The pre-specified primary comparison point was a budget of two false alarms per hour. There the main model and the best comparator were not distinguishable: 44.13% versus 43.17%, a gain of +0.96 percentage points with a 95% interval from -0.62 to +2.48. The interval crosses zero, and we report that as a null result rather than moving the primary comparison point after seeing the test data. The value of the model is in the low-budget region: at the three lowest budgets the gains were +14.71 (+12.11 to +17.44), +17.58 (+14.77 to +20.38) and +6.24 (+4.29 to +8.56) percentage points, and none of those intervals includes zero. At the higher budgets all methods approach a plateau, so a gain there is both small and hard to measure.
 
@@ -68,7 +67,7 @@ External check. As an external check we replayed the same pipeline (judgement ti
 
 Who benefits. Anaesthesiologists and operating-room teams would get fewer false alarms at the same detection rate, and more warning before a pressure fall, if the low-budget operating point held up in a real department. Researchers get a fully specified evaluation harness: the cost curve, the frozen thresholds, the unalertable-event accounting and the code are public, and the same harness can be applied to another model or another database without rewriting the metric.
 
-
+Who could be harmed. The obvious risk is over-trust. This is a research demo, not a medical device. It was developed and evaluated on one hospital's data, it has not been tested prospectively, and it has no regulatory clearance. A clinician who treats the score as a decision support tool could stop watching the blood pressure trend itself, which would be worse than the current alarm. The model is also not better than a simple MAP threshold at budgets of two alarms per hour and above, so deploying it at a high budget would add complexity without adding detection. Finally, children were not excluded (27 training, 8 validation and 5 test surgeries were under eighteen), and specific surgery types and small subgroups were not separately validated; a model that works on average can still fail a group that is not represented in the evaluation.
 
 ## Limitations
 
