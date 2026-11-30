@@ -623,5 +623,25 @@
         "source": "data/splits.json summary.test.subjects"
       }
     ]
+  },
+  "voiced_video": {
+    "path": "video/demo_voiced.mp4",
+    "bytes": 30754585,
+    "sha256": "2aafa4022f719e84c99a5a656b1722df1ecee1432da86c6b6271ea91d40d14bd",
+    "video": {
+      "frames": 1100,
+      "width": 1920,
+      "height": 1080,
+      "fps": 10.0,
+      "seconds": 110.0
+    },
+    "audio": {
+      "codec": "AAC",
+      "sample_rate": 44100,
+      "channels": 1,
+      "seconds": 110.318,
+      "aac_samples": 4751
+    },
+    "made_with": "Windows Media Foundation sink writer (mfreadwrite.dll) via ctypes; no ffmpeg, no extra packages"
   }
 }
