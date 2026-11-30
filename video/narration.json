@@ -1,0 +1,102 @@
+[
+  {
+    "id": "T1",
+    "t0": 0,
+    "t1": 8,
+    "start": 0.3,
+    "duration": 7.092,
+    "rate": 6,
+    "compressed_to": null,
+    "text": "During surgery, blood pressure can fall without warning. We built an alarm that reads the last 10 minutes of vital signs and asks: will mean arterial pressure drop below 65 mmHg in the next 5 minutes?"
+  },
+  {
+    "id": "T2",
+    "t0": 8,
+    "t1": 18,
+    "start": 8.3,
+    "duration": 9.268,
+    "rate": 1,
+    "compressed_to": null,
+    "text": "Left: the arterial pressure trace. Middle: the model's risk score and its alarm threshold. Right: the alarm ledger for this surgery."
+  },
+  {
+    "id": "T3",
+    "t0": 18,
+    "t1": 30,
+    "start": 18.3,
+    "duration": 10.477,
+    "rate": 3,
+    "compressed_to": null,
+    "text": "Case 4987: the alarm fired, and blood pressure fell 4 minutes 21 seconds later — a true alert. Whole surgery: 2 true alert(s), 0 false alarm(s)."
+  },
+  {
+    "id": "T4",
+    "t0": 30,
+    "t1": 42,
+    "start": 30.3,
+    "duration": 8.228,
+    "rate": 0,
+    "compressed_to": null,
+    "text": "Case 3794: the alarm fires. Does hypotension start within 5 minutes?"
+  },
+  {
+    "id": "T5",
+    "t0": 42,
+    "t1": 54,
+    "start": 42.3,
+    "duration": 10.922,
+    "rate": 3,
+    "compressed_to": null,
+    "text": "No. A false alarm — the cost side of the ledger. Whole surgery: 2 true alert(s), 4 false alarm(s). At 2 false alarms per hour, this 4.8-hour surgery is allowed 9.5."
+  },
+  {
+    "id": "T6",
+    "t0": 54,
+    "t1": 66,
+    "start": 54.3,
+    "duration": 8.003,
+    "rate": 0,
+    "compressed_to": null,
+    "text": "Case 362: blood pressure is about to fall. Watch the risk score in the 5 minutes before it."
+  },
+  {
+    "id": "T7",
+    "t0": 66,
+    "t1": 78,
+    "start": 66.3,
+    "duration": 10.378,
+    "rate": 0,
+    "compressed_to": null,
+    "text": "No alarm fired in time: this event was missed. Whole surgery: 1 of 4 hypotension events caught, 6 false alarm(s)."
+  },
+  {
+    "id": "T8",
+    "t0": 78,
+    "t1": 96,
+    "start": 78.3,
+    "duration": 16.862,
+    "rate": 2,
+    "compressed_to": null,
+    "text": "Held-out test set, evaluated once. At 0.5 false alarms per hour: 37.0% of events detected, versus 19.4% for the best of three simple comparators. At 2 per hour the gap closes: 44.1% versus 43.2%."
+  },
+  {
+    "id": "T9",
+    "t0": 96,
+    "t1": 104,
+    "start": 96.3,
+    "duration": 7.252,
+    "rate": 9,
+    "compressed_to": null,
+    "text": "Limits: 533 surgeries and 2196 events from one hospital database; 25.9% of test events cannot be caught under our rules (judgements start at minute 10; look 5 minutes ahead). Not a medical device."
+  },
+  {
+    "id": "T10",
+    "t0": 104,
+    "t1": 110,
+    "start": 104.3,
+    "duration": 5.95,
+    "rate": 10,
+    "compressed_to": 5.95,
+    "text": "Independent reimplementation and extension of Yang et al., Br J Anaesth 2025. Data: VitalDB (Lee et al., 2022), CC BY 4.0. Code and text written with AI assistance; see the README."
+  }
+]
