@@ -1,7 +1,7 @@
 # 第 6 期完工报告
 
-V1.1（2026-12-01）· 执行者交差用 · 总指挥在另一个窗口
-V1.1 相对 V1.0：新增第 3b 节（12 月 1 日按王韬要求把配音合进视频，产出 `video/demo_voiced.mp4`），其余结论不变。
+V1.2（2026-12-01）· 执行者交差用 · 总指挥在另一个窗口
+V1.2 相对 V1.1：按王韬 00:20 的要求，配音改成全程正常语速（Rate 0），画面在每句没念完时暂停等待；视频从 110 秒变成 155 秒，重做了 `video/demo_voiced.mp4`、`video/demo_natural.mp4`、`video/narration_natural.wav/json`。110 秒的 `demo.mp4` 和 `narration.wav` 保持原样，因为验收脚本的 V1–V3、A1–A3 读的是它们。
 
 ## 0. 一句话
 
@@ -31,14 +31,19 @@ V1.1 相对 V1.0：新增第 3b 节（12 月 1 日按王韬要求把配音合进
 - **偏离任务包的一处，王韬 11-30 12:0x 选了「提高语速硬过」**：任务包把语速上限写成 `Rate = 3`，但 T1/T9/T10 在 Rate=3 下要 9.80 / 12.73 / 13.14 秒，字幕窗口只有 8 / 8 / 6 秒；T10 即使拉到 SAPI 最高语速 10 也要 6.72 秒（去掉句尾静音 6.47 秒），仍超出 6 秒。实际做法：T1 用 Rate 6（7.09 秒）、T9 用 Rate 9（7.25 秒）、T10 用 Rate 10 并把 6.47 秒压到 5.95 秒（重采样，音高升约 9.6%）；**字幕一字未改，没有剪字幕**。
 - 验收 A1/A2/A3 都过：采样率 22,050、单声道、时长 111.0 秒；十句起点都是 `t0+0.3`；有声区间 RMS 中位 3,094，句后静音 RMS 中位 0。
 
-## 3b. 配音合进视频（12 月 1 日王韬要求，执行者做）
+## 3b. 配音合进视频（12 月 1 日王韬要求；自然语速版）
 
-- 产出：`repo/video/demo_voiced.mp4`，30.8 MB，H.264 视频 + AAC 音频，一个文件。
-- 做法：用 Windows 自带的 Media Foundation 的 MP4 sink writer（`mfreadwrite.dll`），从 Python 经 ctypes 调用；**没装 ffmpeg、没装任何包、不联网、不要密钥**。把 `frames/` 的 1,100 张 PNG（BGRA、按 RGB32 的自下而上行序）和 `narration.wav`（22.05 kHz 单声道，按每个样本重复两次升到 44.1 kHz）按 0.1 秒一块交错喂进去。
-- 规格：视频 1,100 帧、1920×1080、10 fps、110.0 秒；音频 44.1 kHz 单声道 AAC、110.318 秒、4,751 个 AAC 样本。音频比视频长 0.318 秒，是为了不切掉 T10 最后 0.25 秒。
-- 画面保真：抽 11 帧（0、12、…、108、109.9）与 `frames/` 对应 PNG 比，平均绝对差 1.86–2.29（H.264 有损，低于验收 V3 的 3.0）。
-- 音轨：容器里 `mp4a` 与 `avc1` 两个 sample description 都在，音轨时长 110.318 秒。**执行者不能听声音，没有做主观核听**；王韬上传前用播放器听一遍，确认十句都在、最后一句没被切。
-- 这份是给上传用的便利版本；公开仓库里 `src/make_video.py` 仍然只生成无声的 `video/demo.mp4`（验收 V1–V3 核的是它）。合音轨的脚本在 `任务包/_work/mf_mux_full.py`，不进公开仓库。
+- 王韬 00:20 的要求：不要给音频变速；这句没读完就让视频暂停等它，保持匀速。于是重做了音频和视频，**十句全部用 SAPI Rate 0（正常语速）**，没有一处时间压缩或重采样。
+- 产出三个文件：
+  - `repo/video/demo_voiced.mp4`：**给上传用的版本**，H.264 视频 + AAC 音频，42.8 MB，155.0 秒。
+  - `repo/video/demo_natural.mp4`：无声版，1,550 帧、1920×1080、10 fps、155.0 秒。
+  - `repo/video/narration_natural.wav` / `.json`：22.05 kHz 单声道，155.0 秒；JSON 记了每句的页面区间、视频起点、语音时长和暂停长度。
+- 怎么排的：每句从它那段字幕在视频里的起点 +0.3 秒开始念；如果这句在字幕窗口结束前念不完，画面就停在**该字幕窗口的最后一帧**（页面 t1−0.1 秒），等句子念完再放 0.3 秒，然后切下一条字幕。页面暂停期间画面是静止的，字幕不变；句子念完了就继续。
+- 暂停长度：T1 6.8 秒、T2 1.3、T3 3.8、T4 0、T5 4.3、T6 0、T7 0、T8 4.2、T9 11.1、T10 13.5。总长从 110 秒变成 **155.0 秒**。
+- 规格核对：`demo_voiced.mp4` 视频轨 1,550 帧 / 155.0 秒；音轨 44.1 kHz 单声道 AAC、155.016 秒、6,676 个 AAC 样本；容器里 `avc1` 与 `mp4a` 都在。画面与源帧对照：第 80–147 帧是 T1 的最后一帧（源帧 79），第 148 帧才切到 T2 的第一帧（源帧 80）；最后一帧是尾卡（源帧 1099）。
+- 做法没变：Windows 自带的 Media Foundation MP4 sink writer（`mfreadwrite.dll`），Python 经 ctypes 调用；**没装 ffmpeg、没装任何包、不联网**。可复现脚本是 `repo/src/make_natural.py`。
+- 为什么还留着 110 秒的 `demo.mp4` 和 `narration.wav`：第 6 期验收脚本的 V1/V2/V3 和 A1/A2/A3 读的就是这两个文件（V1 要求恰好 1,100 帧 / 110 秒，A2 要求每句从页面字幕起点 +0.3 秒开始）；改了就会把已过的门弄坏。**比赛规则只规定「至少 60 秒」，没有上限**，155 秒没问题；提交的是 `demo_voiced.mp4`。
+- **执行者不能听声音，没有做主观核听**；王韬上传前用播放器放一遍，确认十句都在、最后一句完整。
 
 ## 4. 书面说明
 
@@ -59,7 +64,8 @@ V1.1 相对 V1.0：新增第 3b 节（12 月 1 日按王韬要求把配音合进
 - `repo/src/make_video.py`（逐帧截图 + 合成 + 配音）
 - `repo/src/written_description.py`（读冻结文件填模板）
 - `repo/WRITTEN_DESCRIPTION.md`
-- `repo/video/demo.mp4`、`repo/video/demo_voiced.mp4`、`repo/video/narration.wav`、`repo/video/narration.json`
+- `repo/video/demo.mp4`、`repo/video/demo_natural.mp4`、`repo/video/demo_voiced.mp4`、`repo/video/narration.wav`、`repo/video/narration.json`、`repo/video/narration_natural.wav`、`repo/video/narration_natural.json`
+- `repo/src/make_natural.py`（自然语速时间轴 + 合成 + 合音轨）
 - `repo/reports/phase6_report.md`、`repo/reports/phase6_checks.json`
 - `任务包/Devpost填表清单.md`
 
