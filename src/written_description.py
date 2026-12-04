@@ -252,9 +252,15 @@ def main():
     put("n_ind", str(_n_ind), "gbt_main.joblib indicator_columns 个数")
     put("n_oh", str(_n_oh), "gbt_main.joblib column_order − numeric − indicator（独热列数）")
     put("n_inputs", str(len(_bundle["column_order"])), "gbt_main.joblib column_order 长度")
-    _W = {17: "seventeen", 20: "twenty"}
+    _W = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 17: "seventeen", 20: "twenty"}
     put("n_ind_word", _W.get(_n_ind, str(_n_ind)), "n_ind 的英文拼写（避免与主结果数 17.xx 撞「差一点」规则）")
     put("n_oh_word", _W.get(_n_oh, str(_n_oh)), "n_oh 的英文拼写")
+    # 第 14 期：n_feat 是「特征列数」= 数值列 + 类别列；类别列会展开成独热列，不能再额外相加
+    _n_num = len(_bundle["numeric_columns"])
+    _n_cat = len(_bundle["string_columns"])
+    assert _n_num + _n_ind + _n_oh == len(_bundle["column_order"]), (_n_num, _n_ind, _n_oh, len(_bundle["column_order"]))
+    put("n_num", str(_n_num), "gbt_main.joblib numeric_columns 个数")
+    put("n_cat_word", _W.get(_n_cat, str(_n_cat)), "gbt_main.joblib string_columns 个数（类别变量）的英文拼写")
     put("mover_features", str(_n_feat - len(_joblib.load(ROOT / "models" / "lr_map.joblib")["columns"])), "n_feat − lr_map 的 21 个血压特征")
     # 第 12 期：固定型让主模型少几个点（状态型 b2 − 固定型 b2）；最漏 5 台
     _st = {round(float(r["budget"]), 2): r for r in rows(RESULTS / "phase3_curve_test.csv") if r["mode"] == "state" and r["model"] == "gbt_main"}
@@ -321,7 +327,7 @@ Data. We used VitalDB, a public database of high-fidelity intraoperative recordi
 
 Definition and judgement times. An event starts when MAP stays below 65 mmHg for at least 60 seconds. From the tenth minute of each surgery, a judgement is made every 30 seconds: the model sees the previous ten minutes of vital signs and predicts whether an event will start within the next five minutes. The first ten minutes are excluded because there is not yet enough history; this is our rule, and it is one reason some events cannot be caught (see Evaluation and Limitations).
 
-Features and model. Each judgement uses {{n_feat}} features derived from the available vital-sign tracks, vital-sign quality indicators and missingness flags; together with {{n_ind_word}} missingness indicators and {{n_oh_word}} one-hot encodings of four categorical variables, the model receives {{n_inputs}} inputs. The main model is a gradient-boosted tree classifier (scikit-learn HistGradientBoostingClassifier) with configuration C: learning rate 0.05, 300 iterations, at most eight leaves per tree and at least 200 samples per leaf. Missing values are handled natively by the tree model; columns with at least 1% missingness in the training split also carry an explicit indicator.
+Features and model. Each judgement uses {{n_feat}} features — {{n_num}} numeric and {{n_cat_word}} categorical — derived from the available vital-sign tracks, vital-sign quality indicators and missingness flags; adding {{n_ind_word}} missingness indicators and expanding the {{n_cat_word}} categorical variables into {{n_oh_word}} one-hot columns, the model receives {{n_inputs}} inputs. The main model is a gradient-boosted tree classifier (scikit-learn HistGradientBoostingClassifier) with configuration C: learning rate 0.05, 300 iterations, at most eight leaves per tree and at least 200 samples per leaf. Missing values are handled natively by the tree model; columns with at least 1% missingness in the training split also carry an explicit indicator.
 
 Comparators. We compared the model with three simple, deliberately transparent alternatives: a rule that alarms when MAP is below a threshold (rule_map), a rule that alarms when MAP is falling faster than a threshold (rule_slope), and a logistic regression on 21 blood-pressure-only features (lr_map). The comparators are not straw men: they are the kinds of rule and model an anaesthesia team could build without a large feature set, and they set the bar the main model has to beat. The MAP threshold rule (rule_map) is the same comparator that Yang et al. call the MAP-only model [1], and it is the rule that the Hypotension Prediction Index [3] was criticised for not beating [4,5].
 

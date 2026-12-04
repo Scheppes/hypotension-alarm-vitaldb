@@ -140,7 +140,7 @@
   },
   "written_description": {
     "path": "WRITTEN_DESCRIPTION.md",
-    "words": 3669,
+    "words": 3674,
     "sources": [
       {
         "key": "b600",
@@ -518,6 +518,11 @@
         "source": "data/splits.json summary 三份手术数之和"
       },
       {
+        "key": "n_cat_word",
+        "value": "four",
+        "source": "gbt_main.joblib string_columns 个数（类别变量）的英文拼写"
+      },
+      {
         "key": "n_demo",
         "value": "21",
         "source": "demo/index.html 数据块 cases 的不同 caseid 个数"
@@ -541,6 +546,11 @@
         "key": "n_inputs",
         "value": "170",
         "source": "gbt_main.joblib column_order 长度"
+      },
+      {
+        "key": "n_num",
+        "value": "133",
+        "source": "gbt_main.joblib numeric_columns 个数"
       },
       {
         "key": "n_oh",
@@ -990,11 +1000,13 @@
     "mover_transfer_n": "任务包/外部验证结果.csv transfer_current_practice n_cases",
     "mover_val": "results/phase3_curve_val.csv fixed lr_map 六个预算点 detection_rate",
     "n_cases": "data/splits.json summary 三份手术数之和",
+    "n_cat_word": "gbt_main.joblib string_columns 个数（类别变量）的英文拼写",
     "n_demo": "demo/index.html 数据块 cases 的不同 caseid 个数",
     "n_feat": "features.parquet 列数 − 不作特征的列数 == numeric_columns + string_columns",
     "n_ind": "gbt_main.joblib indicator_columns 个数",
     "n_ind_word": "n_ind 的英文拼写（避免与主结果数 17.xx 撞「差一点」规则）",
     "n_inputs": "gbt_main.joblib column_order 长度",
+    "n_num": "gbt_main.joblib numeric_columns 个数",
     "n_oh": "gbt_main.joblib column_order − numeric − indicator（独热列数）",
     "n_oh_word": "n_oh 的英文拼写",
     "n_subjects": "data/splits.json n_subjects",
