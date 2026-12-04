@@ -1,0 +1,260 @@
+{
+ "what": "external check on MOVER: the frozen blood-pressure-only comparator (lr_map, 21 features) replayed under the protocol's rules",
+ "rules": {
+  "judgement_from_sec": 600,
+  "judgement_step_sec": 30,
+  "input_window_sec": 600,
+  "input_min_valid_sec": 300,
+  "min_remaining_sec": 300,
+  "event_threshold_mmhg": 65.0,
+  "event_min_duration_sec": 60,
+  "horizon_sec": 300,
+  "refractory_sec": 600,
+  "true_window_sec": 300,
+  "budgets_per_hour": [
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   4.0,
+   6.0
+  ],
+  "threshold_sweep_points": 401
+ },
+ "n_patients": 117,
+ "n_series_in_cache": 182,
+ "hours": 471.4167,
+ "events": 450,
+ "judgement_times": 49028,
+ "exclusions": {
+  "candidates": 4804344,
+  "excluded_a": 4748597,
+  "excluded_b": 1016,
+  "excluded_c": 5703,
+  "kept": 49028
+ },
+ "budgets": [
+  {
+   "budget_per_hour": 0.25,
+   "threshold": 0.322437,
+   "detection_rate": 0.153333,
+   "detection_rate_pct": 15.33,
+   "n_detected": 69,
+   "n_events": 450,
+   "false_alarms_per_hour": 0.2439,
+   "n_false_alarms": 115,
+   "median_lead_min": 1.883,
+   "ci95_patients": {
+    "detection_rate_pct": [
+     8.96,
+     21.16
+    ],
+    "false_alarms_per_hour": [
+     0.176,
+     0.324
+    ]
+   }
+  },
+  {
+   "budget_per_hour": 0.5,
+   "threshold": 0.258615,
+   "detection_rate": 0.233333,
+   "detection_rate_pct": 23.33,
+   "n_detected": 105,
+   "n_events": 450,
+   "false_alarms_per_hour": 0.4752,
+   "n_false_alarms": 224,
+   "median_lead_min": 2.417,
+   "ci95_patients": {
+    "detection_rate_pct": [
+     15.87,
+     29.4
+    ],
+    "false_alarms_per_hour": [
+     0.359,
+     0.606
+    ]
+   }
+  },
+  {
+   "budget_per_hour": 1.0,
+   "threshold": 0.168818,
+   "detection_rate": 0.34,
+   "detection_rate_pct": 34.0,
+   "n_detected": 153,
+   "n_events": 450,
+   "false_alarms_per_hour": 0.9503,
+   "n_false_alarms": 448,
+   "median_lead_min": 2.367,
+   "ci95_patients": {
+    "detection_rate_pct": [
+     28.03,
+     39.15
+    ],
+    "false_alarms_per_hour": [
+     0.766,
+     1.137
+    ]
+   }
+  },
+  {
+   "budget_per_hour": 2.0,
+   "threshold": 0.072385,
+   "detection_rate": 0.457778,
+   "detection_rate_pct": 45.78,
+   "n_detected": 206,
+   "n_events": 450,
+   "false_alarms_per_hour": 1.9961,
+   "n_false_alarms": 941,
+   "median_lead_min": 2.375,
+   "ci95_patients": {
+    "detection_rate_pct": [
+     40.52,
+     51.28
+    ],
+    "false_alarms_per_hour": [
+     1.727,
+     2.268
+    ]
+   }
+  },
+  {
+   "budget_per_hour": 4.0,
+   "threshold": 0.06117,
+   "detection_rate": 0.466667,
+   "detection_rate_pct": 46.67,
+   "n_detected": 210,
+   "n_events": 450,
+   "false_alarms_per_hour": 2.2528,
+   "n_false_alarms": 1062,
+   "median_lead_min": 2.475,
+   "ci95_patients": {
+    "detection_rate_pct": [
+     41.81,
+     51.86
+    ],
+    "false_alarms_per_hour": [
+     1.971,
+     2.524
+    ]
+   }
+  },
+  {
+   "budget_per_hour": 6.0,
+   "threshold": 0.06117,
+   "detection_rate": 0.466667,
+   "detection_rate_pct": 46.67,
+   "n_detected": 210,
+   "n_events": 450,
+   "false_alarms_per_hour": 2.2528,
+   "n_false_alarms": 1062,
+   "median_lead_min": 2.475,
+   "ci95_patients": {
+    "detection_rate_pct": [
+     41.81,
+     51.86
+    ],
+    "false_alarms_per_hour": [
+     1.971,
+     2.524
+    ]
+   }
+  }
+ ],
+ "current_practice": {
+  "rule": "alarm when the 1-minute mean MAP is below 65 mmHg",
+  "detection_rate_pct": 27.78,
+  "n_detected": 125,
+  "false_alarms_per_hour": 0.6194,
+  "median_lead_min": 2.4
+ },
+ "validation_reference": {
+  "source": "results/phase2_curve_val.csv (mode=fixed, model=lr_map)",
+  "budgets": [
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   4.0,
+   6.0
+  ],
+  "detection_rate_pct": [
+   10.46,
+   21.12,
+   32.28,
+   41.58,
+   42.07,
+   42.07
+  ]
+ },
+ "screening": {
+  "patients_scanned": 1992,
+  "records_with_waveform": 27991,
+  "frames_distributed": 33488527,
+  "frames_usable": 1281901,
+  "fraction_frames_usable_pct": 3.83,
+  "patients_with_usable_ap": 479,
+  "fraction_patients_with_usable_ap_pct": 24.0,
+  "archive_read_gb": 15,
+  "archive_total_gb": 404,
+  "source": "recorded from the decoding pass of 2026-11-30; the archive itself is not shipped, so these describe the package, not this folder"
+ },
+ "sensitivity_101_cases": {
+  "n_cases": 101,
+  "hours": 433.0517,
+  "events": 425,
+  "selection": "every patient that passed all four decoding criteria",
+  "detection_rate_pct": [
+   16.24,
+   25.18,
+   34.59,
+   46.12,
+   47.06,
+   47.06
+  ],
+  "difference_vs_full_cohort_pp": [
+   0.91,
+   1.85,
+   0.59,
+   0.34,
+   0.39,
+   0.39
+  ],
+  "difference_at_budget_1_pp": 0.59,
+  "maximum_difference_pp": 1.85,
+  "note": "the written description quotes the budget-1 difference (0.6 pp)"
+ },
+ "provenance": {
+  "coefficients_csv": {
+   "path": "results/phase2_lr_map_coefficients.csv",
+   "sha256": "07e8fcf540d82a89dfdce8711f5899921fed5c56c5923ee48bdecea3f0b09d58",
+   "max_abs_diff_vs_joblib": 0.0
+  },
+  "model_file": {
+   "path": "models/lr_map.joblib",
+   "n_features": 21,
+   "refit": false
+  },
+  "cache": {
+   "n_files": 182,
+   "bytes": 10560353,
+   "listing_sha256": "41cfa5fbaabac67dfaaef39b62579f71210d5268fe905eebb5ef8d22927507cb"
+  },
+  "bootstrap": {
+   "replicates": 1000,
+   "seed": 2026,
+   "unit": "patient",
+   "note": "one seeded generator per budget, same draws at every budget"
+  },
+  "run": {
+   "seconds": 55.4,
+   "utc": "2026-12-04T19:26:44Z"
+  },
+  "environment": {
+   "python": "3.13.14",
+   "numpy": "2.5.1",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "git_head": "fd7bbfd"
+  }
+ }
+}

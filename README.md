@@ -37,6 +37,21 @@ Figure: results/fig_phase3_test_main_zoom.png (detection vs false alarms per hou
 
 An interactive demo is in demo/index.html and online at https://scheppes.github.io/hypotension-alarm-vitaldb/demo/: replay any of 21 validation-split surgeries with four models and six false-alarm budgets, and open "Where it fails" to see, for every one of the 533 held-out surgeries, which events were caught and why each missed event could not be caught under our rules. Add ?mode=show to the address for a 155-second guided playback. A narrated recording of that playback is in video/demo_v2.mp4 (171 s). The page also carries the trained model itself: models/gbt_main.json (300 trees, 180 KB) and a dependency-free JavaScript engine (src/demo_engine.js) that recomputes the 170 model inputs from a raw one-second CSV and scores it in the browser, so under "Try your own data" a visitor can drop in any VitalDB-format file (three examples are embedded for download) and watch the alarm run on it. Nothing is uploaded. The engine was checked against the Python pipeline on all 195,591 validation-split decision times: the 170 inputs agree to the bit and the scores to 1.1e-16.
 
+## External check (MOVER)
+
+Beyond the held-out split, the same pipeline - judgement times, event definition, alarm rule, budget scale and threshold-selection rule unchanged - was replayed on MOVER (Samad et al., JAMIA Open 2023;6(4):ooad084), a US operating-room database with different monitors, years and practice. The model transferred is the frozen blood-pressure-only comparator: 21 features, coefficients and training-split standardisation frozen, no refit. On 117 patients (471.4 hours, 450 events) it detected 15.33 / 23.33 / 34.00 / 45.78 / 46.67 / 46.67% of events at the six budgets, against 10.5 / 21.1 / 32.3 / 41.6 / 42.1 / 42.1% on the internal validation split. `results/mover_external.json` holds the whole result: thresholds, false alarms actually produced, patient-level intervals, the screening figures of the archive, the 101-case sensitivity rerun and the fingerprints of the coefficient and model files.
+
+MOVER is public-access but carries its own data-use agreement, and registration is required (https://mover.ics.uci.edu/). **This repository redistributes nothing from it**: no waveform, no decoded series, no per-patient record, no per-case result. Site credentials are never committed either; the download step kept them in a local `.mover_auth` file, which is not shipped, and the decoder here only reads an archive you already have.
+
+Reproducing the check therefore means getting the package yourself, decoding it (`src/12_mover_decode.py`, optional, the package is 404 GB) and replaying:
+
+```
+export MOVER_CACHE=/path/to/mover_series        (Windows: set MOVER_CACHE=...)
+python src/12_mover_external.py                 # writes results/mover_external.json
+```
+
+This step sits deliberately outside `run_all.py`. The 18 steps there rebuild everything from VitalDB, which one script can download unattended; the external check needs a second archive, an account and about 15 GB of transfer to reach 117 patients, so it cannot belong to a run that has to finish by itself. Nothing in it is fitted either: given the decoded series the replay is deterministic, and the only randomness is the patient-level bootstrap (1,000 resamples, seed 2026).
+
 ## Evaluation protocol
 
 Patients (not cases) were split 70 / 15 / 15 into train, validation and held-out test sets with a fixed seed (2026); no patient appears in two splits.
@@ -49,7 +64,7 @@ A few details behind those sentences. An event is mean arterial pressure below 6
 
 ## Limitations
 
-533 held-out surgeries from a single hospital database (VitalDB); no external or prospective validation.
+533 held-out surgeries from a single hospital database (VitalDB), plus one external check on MOVER that covers the evaluation framework and one comparator, not the main model (see External check); no prospective validation.
 
 About 25.9% of test events cannot be caught under our own rules: judgements start at minute 10 and look 5 minutes ahead, and each alarm silences the following 10 minutes.
 
@@ -124,12 +139,16 @@ Every script is listed; paths are relative to the repository root.
 | `src/make_video_v2.py` | builds the narrated demo video from the show-mode frames; SAPI narration, Windows Media Foundation muxing | demo/index.html, video/v2_frames/ | video/demo_v2.mp4 |
 | `video/demo_v2.mp4` | the narrated demo, 171 s, 1920x1080, 10 fps, H.264 + AAC | nothing | nothing |
 | `src/written_description.py` | generates WRITTEN_DESCRIPTION.md from the frozen result files; the source of every number is written to reports/phase6_checks.json | results/, data/ | WRITTEN_DESCRIPTION.md |
+| `src/12_mover_decode.py` | decodes the MOVER waveform package into one 1 Hz series per patient (optional; needs the 404 GB package and an account) | MOVER tar.gz or extracted XML | <cache>/<case>.npz, <cache>/manifest.json |
+| `src/12_mover_external.py` | replays the frozen comparator on MOVER; not part of run_all.py because it needs the external data | <cache>/<case>.npz, models/lr_map.joblib, results/phase2_curve_val.csv | results/mover_external.json |
+| `results/mover_external.json` | the external check: six budgets, patient-level intervals, screening, sensitivity, provenance | nothing | nothing |
 
 ## Attribution
 
 | Item | What it is | License |
 |---|---|---|
 | VitalDB | The dataset: 3,724 surgical cases from 3,579 patients with high-fidelity vital signs, from Seoul National University Hospital; the 3,508 cases (3,376 patients) that passed quality control are the cohort used in this study | CC BY 4.0 |
+| MOVER | The external-check dataset: operating-room waveforms and case records from a US hospital, used under its own data-use agreement and registration; no waveform or patient-level record is redistributed in this repository | not applicable (public access with registration) |
 | Yang HL et al., Br J Anaesth 2025;135(3):571-581 (PMID 40404499) | The study this project reimplements and extends; full text read, code not run | not applicable |
 | Lee HC, Park Y, Yoon SB, Yang SM, Park D, Jung CW. Sci Data 2022;9:279 | The dataset paper | not applicable |
 | scikit-learn | Software: gradient-boosted trees, logistic regression, metrics | BSD 3-Clause |
