@@ -140,7 +140,7 @@
   },
   "written_description": {
     "path": "WRITTEN_DESCRIPTION.md",
-    "words": 2599,
+    "words": 3669,
     "sources": [
       {
         "key": "b600",
@@ -256,6 +256,11 @@
         "key": "fa_6",
         "value": "1.042",
         "source": "phase3_curve_test.csv gbt_main budget 6 false_alarms_per_hour"
+      },
+      {
+        "key": "fig_url",
+        "value": "results/fig_phase3_test_main_zoom.png",
+        "source": "src/11_zoom_figure.py 产出的中心图（仓库内相对路径）"
       },
       {
         "key": "gain_0p25",
@@ -428,6 +433,11 @@
         "source": "data/features.parquet + cases_table.csv：调参份 age<18 的可用手术数"
       },
       {
+        "key": "missed_total",
+        "value": "1,227",
+        "source": "phase3_curve_test.csv gbt_main 固定型 b2 n_events − n_detected"
+      },
+      {
         "key": "mover_101",
         "value": "101",
         "source": "任务包/报告_第6b期.md：101 个病人四条判据全过"
@@ -444,8 +454,8 @@
       },
       {
         "key": "mover_features",
-        "value": "124",
-        "source": "任务包/报告_第6b期.md：145 个特征里 124 个在 MOVER 没有对应输入"
+        "value": "116",
+        "source": "n_feat − lr_map 的 21 个血压特征"
       },
       {
         "key": "mover_filter_n",
@@ -508,6 +518,41 @@
         "source": "data/splits.json summary 三份手术数之和"
       },
       {
+        "key": "n_demo",
+        "value": "21",
+        "source": "demo/index.html 数据块 cases 的不同 caseid 个数"
+      },
+      {
+        "key": "n_feat",
+        "value": "137",
+        "source": "features.parquet 列数 − 不作特征的列数 == numeric_columns + string_columns"
+      },
+      {
+        "key": "n_ind",
+        "value": "17",
+        "source": "gbt_main.joblib indicator_columns 个数"
+      },
+      {
+        "key": "n_ind_word",
+        "value": "seventeen",
+        "source": "n_ind 的英文拼写（避免与主结果数 17.xx 撞「差一点」规则）"
+      },
+      {
+        "key": "n_inputs",
+        "value": "170",
+        "source": "gbt_main.joblib column_order 长度"
+      },
+      {
+        "key": "n_oh",
+        "value": "20",
+        "source": "gbt_main.joblib column_order − numeric − indicator（独热列数）"
+      },
+      {
+        "key": "n_oh_word",
+        "value": "twenty",
+        "source": "n_oh 的英文拼写"
+      },
+      {
         "key": "n_subjects",
         "value": "3,376",
         "source": "data/splits.json n_subjects"
@@ -538,6 +583,21 @@
         "source": "phase3_oracle_fixed_test.json unalertable_fraction"
       },
       {
+        "key": "r_alarms_75",
+        "value": "2.079",
+        "source": "phase2_sweep_val.parquet rule_map fixed MAP<75 false_alarms_per_hour"
+      },
+      {
+        "key": "r_det_75",
+        "value": "41.4",
+        "source": "phase2_sweep_val.parquet rule_map fixed MAP<75 detection_rate"
+      },
+      {
+        "key": "r_ppv_75",
+        "value": "18.4",
+        "source": "phase2_sweep_val.parquet rule_map fixed MAP<75 true_per_100_alarms"
+      },
+      {
         "key": "state_det",
         "value": "55.05",
         "source": "phase3_curve_test.csv state gbt_main budget 2 detection_rate"
@@ -546,6 +606,11 @@
         "key": "state_fa",
         "value": "1.47",
         "source": "phase3_curve_test.csv state gbt_main budget 2 false_alarms_per_hour"
+      },
+      {
+        "key": "state_gain_pp",
+        "value": "11",
+        "source": "phase3_curve_test.csv gbt_main 状态型 b2 − 固定型 b2"
       },
       {
         "key": "state_hold_events",
@@ -621,27 +686,357 @@
         "key": "test_subjects",
         "value": "506",
         "source": "data/splits.json summary.test.subjects"
+      },
+      {
+        "key": "tp100_0p25",
+        "value": "56.7",
+        "source": "phase3_curve_test.csv gbt_main budget 0.25 true_per_100_alarms"
+      },
+      {
+        "key": "tp100_0p5",
+        "value": "45.7",
+        "source": "phase3_curve_test.csv gbt_main budget 0.5 true_per_100_alarms"
+      },
+      {
+        "key": "tp100_1",
+        "value": "32.1",
+        "source": "phase3_curve_test.csv gbt_main budget 1 true_per_100_alarms"
+      },
+      {
+        "key": "tp100_2",
+        "value": "30.2",
+        "source": "phase3_curve_test.csv gbt_main budget 2 true_per_100_alarms"
+      },
+      {
+        "key": "tp100_4",
+        "value": "30.2",
+        "source": "phase3_curve_test.csv gbt_main budget 4 true_per_100_alarms"
+      },
+      {
+        "key": "tp100_6",
+        "value": "30.2",
+        "source": "phase3_curve_test.csv gbt_main budget 6 true_per_100_alarms"
+      },
+      {
+        "key": "worst5_missed",
+        "value": "84",
+        "source": "phase4/b_failure_cases_test.parquet most_missed 五台 (n_events − n_detected) 之和"
+      },
+      {
+        "key": "y_alarms_75",
+        "value": "28.2",
+        "source": "Yang 2025 Table 2（5 min，无偏训练+无偏测试，MAP-only）alarms per hour"
+      },
+      {
+        "key": "y_dl_alarms",
+        "value": "18.1",
+        "source": "Yang 2025 Table 2（5 min，无偏训练+无偏测试，DL）alarms per hour"
+      },
+      {
+        "key": "y_dl_ppv",
+        "value": "0.068",
+        "source": "Yang 2025 Table 2（同上，DL）PPV"
+      },
+      {
+        "key": "y_fold",
+        "value": "14",
+        "source": "round(28.2 / r_alarms_75)，程序算，不手写"
+      },
+      {
+        "key": "y_n_cases",
+        "value": "3,091",
+        "source": "Yang 2025 Results「Subjects and dataset」：3091 cases analysed"
+      },
+      {
+        "key": "y_ppv_75",
+        "value": "0.054",
+        "source": "Yang 2025 Table 2（同上，MAP-only）PPV"
+      },
+      {
+        "key": "y_ppv_biased",
+        "value": "0.937",
+        "source": "Yang 2025 Table 2（5 min，有偏训练+有偏测试，DL）PPV"
       }
     ]
   },
   "voiced_video": {
     "path": "video/demo_voiced.mp4",
-    "bytes": 30754585,
-    "sha256": "2aafa4022f719e84c99a5a656b1722df1ecee1432da86c6b6271ea91d40d14bd",
+    "bytes": 42756090,
+    "sha256": "ffb1c8208ec49395e509a2de7686fc2aab51879db3dbac9622a4a4b506bce6ed",
     "video": {
-      "frames": 1100,
+      "frames": 1550,
       "width": 1920,
       "height": 1080,
       "fps": 10.0,
-      "seconds": 110.0
+      "seconds": 155.0
     },
     "audio": {
       "codec": "AAC",
       "sample_rate": 44100,
       "channels": 1,
-      "seconds": 110.318,
-      "aac_samples": 4751
+      "seconds": 155.016,
+      "aac_samples": 6676
     },
-    "made_with": "Windows Media Foundation sink writer (mfreadwrite.dll) via ctypes; no ffmpeg, no extra packages"
+    "note": "natural speed (SAPI Rate 0); page held at each caption boundary until the sentence ends"
+  },
+  "natural_video": {
+    "seconds": 155.0,
+    "frames": 1550,
+    "fps": 10,
+    "silent": "video/demo_natural.mp4",
+    "voiced": "video/demo_voiced.mp4",
+    "audio": {
+      "path": "video/narration_natural.wav",
+      "sample_rate": 22050,
+      "rate": 0,
+      "items": [
+        {
+          "id": "T1",
+          "page_t0": 0,
+          "page_t1": 8,
+          "video_start": 0.0,
+          "start": 0.3,
+          "duration": 14.162,
+          "rate": 0,
+          "hold": 6.8,
+          "text": "During surgery, blood pressure can fall without warning. We built an alarm that reads the last 10 minutes of vital signs and asks: will mean arterial pressure drop below 65 mmHg in the next 5 minutes?"
+        },
+        {
+          "id": "T2",
+          "page_t0": 8,
+          "page_t1": 18,
+          "video_start": 14.8,
+          "start": 15.1,
+          "duration": 10.623,
+          "rate": 0,
+          "hold": 1.3,
+          "text": "Left: the arterial pressure trace. Middle: the model's risk score and its alarm threshold. Right: the alarm ledger for this surgery."
+        },
+        {
+          "id": "T3",
+          "page_t0": 18,
+          "page_t1": 30,
+          "video_start": 26.1,
+          "start": 26.4,
+          "duration": 15.122,
+          "rate": 0,
+          "hold": 3.8,
+          "text": "Case 4987: the alarm fired, and blood pressure fell 4 minutes 21 seconds later — a true alert. Whole surgery: 2 true alert(s), 0 false alarm(s)."
+        },
+        {
+          "id": "T4",
+          "page_t0": 30,
+          "page_t1": 42,
+          "video_start": 41.9,
+          "start": 42.2,
+          "duration": 8.228,
+          "rate": 0,
+          "hold": 0.0,
+          "text": "Case 3794: the alarm fires. Does hypotension start within 5 minutes?"
+        },
+        {
+          "id": "T5",
+          "page_t0": 42,
+          "page_t1": 54,
+          "video_start": 53.9,
+          "start": 54.2,
+          "duration": 15.682,
+          "rate": 0,
+          "hold": 4.3,
+          "text": "No. A false alarm — the cost side of the ledger. Whole surgery: 2 true alert(s), 4 false alarm(s). At 2 false alarms per hour, this 4.8-hour surgery is allowed 9.5."
+        },
+        {
+          "id": "T6",
+          "page_t0": 54,
+          "page_t1": 66,
+          "video_start": 70.2,
+          "start": 70.5,
+          "duration": 8.003,
+          "rate": 0,
+          "hold": 0.0,
+          "text": "Case 362: blood pressure is about to fall. Watch the risk score in the 5 minutes before it."
+        },
+        {
+          "id": "T7",
+          "page_t0": 66,
+          "page_t1": 78,
+          "video_start": 82.2,
+          "start": 82.5,
+          "duration": 10.378,
+          "rate": 0,
+          "hold": 0.0,
+          "text": "No alarm fired in time: this event was missed. Whole surgery: 1 of 4 hypotension events caught, 6 false alarm(s)."
+        },
+        {
+          "id": "T8",
+          "page_t0": 78,
+          "page_t1": 96,
+          "video_start": 94.2,
+          "start": 94.5,
+          "duration": 21.596,
+          "rate": 0,
+          "hold": 4.2,
+          "text": "Held-out test set, evaluated once. At 0.5 false alarms per hour: 37.0% of events detected, versus 19.4% for the best of three simple comparators. At 2 per hour the gap closes: 44.1% versus 43.2%."
+        },
+        {
+          "id": "T9",
+          "page_t0": 96,
+          "page_t1": 104,
+          "video_start": 116.4,
+          "start": 116.7,
+          "duration": 18.406,
+          "rate": 0,
+          "hold": 11.1,
+          "text": "Limits: 533 surgeries and 2196 events from one hospital database; 25.9% of test events cannot be caught under our rules (judgements start at minute 10; look 5 minutes ahead). Not a medical device."
+        },
+        {
+          "id": "T10",
+          "page_t0": 104,
+          "page_t1": 110,
+          "video_start": 135.5,
+          "start": 135.8,
+          "duration": 18.877,
+          "rate": 0,
+          "hold": 13.5,
+          "text": "Independent reimplementation and extension of Yang et al., Br J Anaesth 2025. Data: VitalDB (Lee et al., 2022), CC BY 4.0. Code and text written with AI assistance; see the README."
+        }
+      ]
+    },
+    "note": "page held at the end of each caption window until the sentence finishes; no audio time-stretch"
+  },
+  "natural_silent": {
+    "path": "video/demo_natural.mp4",
+    "bytes": 43303515,
+    "sha256": "723a9a94266aa5c606d53e58d7f2b8e637424bbb46704823ab3b7f3c3ce4d6dd",
+    "frames": 1550,
+    "width": 1920,
+    "height": 1080,
+    "fps": 10.0,
+    "seconds": 155.0
+  },
+  "written_description_sources": {
+    "b600": "任务包/验收结果_第3期.json O2 detail n_start_le_600",
+    "bgap": "任务包/验收结果_第3期.json O2 detail n_refractory_gap",
+    "bias_from": "phase4/a_biased_sampling.csv test unbiased gbt_main budget 2 true_per_100_alarms（取整）",
+    "bias_to": "phase4/a_biased_sampling.csv test biased gbt_main budget 2 true_per_100_alarms（取整）",
+    "bwindow": "任务包/验收结果_第3期.json O2 detail n_no_row_in_window",
+    "case_hi": "phase4/a_curve_test.csv 与 phase3_curve_test.csv 六个预算点检出率之差的最大值",
+    "case_lo": "phase4/a_curve_test.csv 与 phase3_curve_test.csv 六个预算点检出率之差的最小值",
+    "cur_det": "phase3_curve_test.csv rule_map_threshold65 detection_rate",
+    "cur_fa": "phase3_curve_test.csv rule_map_threshold65 false_alarms_per_hour",
+    "cur_lead": "phase3_curve_test.csv rule_map_threshold65 median_lead_min",
+    "env_0p25": "phase3_curve_test.csv 三个对照 budget 0.25 的 detection_rate 最大值",
+    "env_0p5": "phase3_curve_test.csv 三个对照 budget 0.5 的 detection_rate 最大值",
+    "env_1": "phase3_curve_test.csv 三个对照 budget 1 的 detection_rate 最大值",
+    "env_2": "phase3_curve_test.csv 三个对照 budget 2 的 detection_rate 最大值",
+    "env_4": "phase3_curve_test.csv 三个对照 budget 4 的 detection_rate 最大值",
+    "env_6": "phase3_curve_test.csv 三个对照 budget 6 的 detection_rate 最大值",
+    "events": "data/splits.json summary 三份事件数之和",
+    "fa_0p25": "phase3_curve_test.csv gbt_main budget 0.25 false_alarms_per_hour",
+    "fa_0p5": "phase3_curve_test.csv gbt_main budget 0.5 false_alarms_per_hour",
+    "fa_1": "phase3_curve_test.csv gbt_main budget 1 false_alarms_per_hour",
+    "fa_2": "phase3_curve_test.csv gbt_main budget 2 false_alarms_per_hour",
+    "fa_4": "phase3_curve_test.csv gbt_main budget 4 false_alarms_per_hour",
+    "fa_6": "phase3_curve_test.csv gbt_main budget 6 false_alarms_per_hour",
+    "fig_url": "src/11_zoom_figure.py 产出的中心图（仓库内相对路径）",
+    "gain_0p25": "phase3_bootstrap_test.csv gain_vs_envelope budget 0.25 detection_rate",
+    "gain_0p5": "phase3_bootstrap_test.csv gain_vs_envelope budget 0.5 detection_rate",
+    "gain_1": "phase3_bootstrap_test.csv gain_vs_envelope budget 1 detection_rate",
+    "gain_2": "phase3_bootstrap_test.csv gain_vs_envelope budget 2 detection_rate",
+    "gain_4": "phase3_bootstrap_test.csv gain_vs_envelope budget 4 detection_rate",
+    "gain_6": "phase3_bootstrap_test.csv gain_vs_envelope budget 6 detection_rate",
+    "hi_0p25": "phase3_bootstrap_test.csv gain_vs_envelope budget 0.25 detection_hi",
+    "hi_0p5": "phase3_bootstrap_test.csv gain_vs_envelope budget 0.5 detection_hi",
+    "hi_1": "phase3_bootstrap_test.csv gain_vs_envelope budget 1 detection_hi",
+    "hi_2": "phase3_bootstrap_test.csv gain_vs_envelope budget 2 detection_hi",
+    "hi_4": "phase3_bootstrap_test.csv gain_vs_envelope budget 4 detection_hi",
+    "hi_6": "phase3_bootstrap_test.csv gain_vs_envelope budget 6 detection_hi",
+    "hours": "data/splits.json summary 三份小时之和",
+    "lead_0p25": "phase3_curve_test.csv gbt_main budget 0.25 median_lead_min",
+    "lead_0p5": "phase3_curve_test.csv gbt_main budget 0.5 median_lead_min",
+    "lead_1": "phase3_curve_test.csv gbt_main budget 1 median_lead_min",
+    "lead_2": "phase3_curve_test.csv gbt_main budget 2 median_lead_min",
+    "lead_4": "phase3_curve_test.csv gbt_main budget 4 median_lead_min",
+    "lead_6": "phase3_curve_test.csv gbt_main budget 6 median_lead_min",
+    "lo_0p25": "phase3_bootstrap_test.csv gain_vs_envelope budget 0.25 detection_lo",
+    "lo_0p5": "phase3_bootstrap_test.csv gain_vs_envelope budget 0.5 detection_lo",
+    "lo_1": "phase3_bootstrap_test.csv gain_vs_envelope budget 1 detection_lo",
+    "lo_2": "phase3_bootstrap_test.csv gain_vs_envelope budget 2 detection_lo",
+    "lo_4": "phase3_bootstrap_test.csv gain_vs_envelope budget 4 detection_lo",
+    "lo_6": "phase3_bootstrap_test.csv gain_vs_envelope budget 6 detection_lo",
+    "main_0p25": "phase3_curve_test.csv gbt_main budget 0.25 detection_rate",
+    "main_0p5": "phase3_curve_test.csv gbt_main budget 0.5 detection_rate",
+    "main_1": "phase3_curve_test.csv gbt_main budget 1 detection_rate",
+    "main_2": "phase3_curve_test.csv gbt_main budget 2 detection_rate",
+    "main_4": "phase3_curve_test.csv gbt_main budget 4 detection_rate",
+    "main_6": "phase3_curve_test.csv gbt_main budget 6 detection_rate",
+    "minor_test": "data/features.parquet + cases_table.csv：考试份 age<18 的可用手术数",
+    "minor_train": "data/features.parquet + cases_table.csv：训练份 age<18 的可用手术数",
+    "minor_val": "data/features.parquet + cases_table.csv：调参份 age<18 的可用手术数",
+    "missed_total": "phase3_curve_test.csv gbt_main 固定型 b2 n_events − n_detected",
+    "mover_101": "任务包/报告_第6b期.md：101 个病人四条判据全过",
+    "mover_101_delta": "任务包/报告_第6b期.md：101 例重跑与 117 例只差 0.6 个百分点",
+    "mover_events": "任务包/外部验证结果.csv transfer_current_practice n_events",
+    "mover_features": "n_feat − lr_map 的 21 个血压特征",
+    "mover_filter_n": "任务包/报告_第6b期.md：1,992 个病人",
+    "mover_filter_pct": "任务包/报告_第6b期.md：24% 的病人有可用动脉压",
+    "mover_frame_pct": "任务包/报告_第6b期.md：可用帧占 3.83%",
+    "mover_gb": "任务包/报告_第6b期.md：全量 404 GB",
+    "mover_hours": "任务包/报告_第6b期.md：117 个病人、471.4 小时",
+    "mover_n": "任务包/外部验证结果.csv transfer_current_practice n_cases",
+    "mover_rates": "任务包/外部验证结果.csv transfer 六个预算点 detection_rate",
+    "mover_target_hi": "任务包/报告_第6b期.md：目标 300–600 例",
+    "mover_target_lo": "任务包/报告_第6b期.md：目标 300–600 例",
+    "mover_transfer_n": "任务包/外部验证结果.csv transfer_current_practice n_cases",
+    "mover_val": "results/phase3_curve_val.csv fixed lr_map 六个预算点 detection_rate",
+    "n_cases": "data/splits.json summary 三份手术数之和",
+    "n_demo": "demo/index.html 数据块 cases 的不同 caseid 个数",
+    "n_feat": "features.parquet 列数 − 不作特征的列数 == numeric_columns + string_columns",
+    "n_ind": "gbt_main.joblib indicator_columns 个数",
+    "n_ind_word": "n_ind 的英文拼写（避免与主结果数 17.xx 撞「差一点」规则）",
+    "n_inputs": "gbt_main.joblib column_order 长度",
+    "n_oh": "gbt_main.joblib column_order − numeric − indicator（独热列数）",
+    "n_oh_word": "n_oh 的英文拼写",
+    "n_subjects": "data/splits.json n_subjects",
+    "oracle_det": "phase3_oracle_fixed_test.json detection_rate",
+    "oracle_n": "phase3_oracle_fixed_test.json n_detected",
+    "oracle_total": "phase3_oracle_fixed_test.json n_events",
+    "oracle_unc": "phase3_oracle_fixed_test.json n_unalertable",
+    "oracle_unc_pct": "phase3_oracle_fixed_test.json unalertable_fraction",
+    "r_alarms_75": "phase2_sweep_val.parquet rule_map fixed MAP<75 false_alarms_per_hour",
+    "r_det_75": "phase2_sweep_val.parquet rule_map fixed MAP<75 detection_rate",
+    "r_ppv_75": "phase2_sweep_val.parquet rule_map fixed MAP<75 true_per_100_alarms",
+    "state_det": "phase3_curve_test.csv state gbt_main budget 2 detection_rate",
+    "state_fa": "phase3_curve_test.csv state gbt_main budget 2 false_alarms_per_hour",
+    "state_gain_pp": "phase3_curve_test.csv gbt_main 状态型 b2 − 固定型 b2",
+    "state_hold_events": "phase4/b_state_mechanism.csv test lr_map n_missed_in_hold",
+    "state_lr_det": "phase3_curve_test.csv state lr_map budget 2 detection_rate（取整）",
+    "state_lr_share": "phase4b_report.md 第 5 节：lr_map 状态超过 300 秒的比例 31%",
+    "state_median": "phase4/b_state_mechanism.csv test gbt_main median_state_duration_sec",
+    "straddling": "phase4/a_split_case.json n_subjects_straddling",
+    "strata_pos": "phase4/b_stratified.csv 考试份预算 1 点估计为正的层数",
+    "strata_pos_words": "phase4/b_stratified.csv 考试份预算 1 点估计为正的层数（15）",
+    "strata_sig": "phase4/b_stratified.csv 考试份预算 1 区间不含 0 的层数",
+    "strata_sig_words": "phase4/b_stratified.csv 考试份预算 1 区间不含 0 的层数（10）",
+    "strata_total": "phase4/b_stratified.csv 考试份预算 1 的层数",
+    "strata_total_words": "phase4/b_stratified.csv 考试份预算 1 的层数（18）",
+    "test_cases": "data/splits.json summary.test.cases",
+    "test_events": "data/splits.json summary.test.events",
+    "test_hours": "data/splits.json summary.test.hours",
+    "test_subjects": "data/splits.json summary.test.subjects",
+    "tp100_0p25": "phase3_curve_test.csv gbt_main budget 0.25 true_per_100_alarms",
+    "tp100_0p5": "phase3_curve_test.csv gbt_main budget 0.5 true_per_100_alarms",
+    "tp100_1": "phase3_curve_test.csv gbt_main budget 1 true_per_100_alarms",
+    "tp100_2": "phase3_curve_test.csv gbt_main budget 2 true_per_100_alarms",
+    "tp100_4": "phase3_curve_test.csv gbt_main budget 4 true_per_100_alarms",
+    "tp100_6": "phase3_curve_test.csv gbt_main budget 6 true_per_100_alarms",
+    "worst5_missed": "phase4/b_failure_cases_test.parquet most_missed 五台 (n_events − n_detected) 之和",
+    "y_alarms_75": "Yang 2025 Table 2（5 min，无偏训练+无偏测试，MAP-only）alarms per hour",
+    "y_dl_alarms": "Yang 2025 Table 2（5 min，无偏训练+无偏测试，DL）alarms per hour",
+    "y_dl_ppv": "Yang 2025 Table 2（同上，DL）PPV",
+    "y_fold": "round(28.2 / r_alarms_75)，程序算，不手写",
+    "y_n_cases": "Yang 2025 Results「Subjects and dataset」：3091 cases analysed",
+    "y_ppv_75": "Yang 2025 Table 2（同上，MAP-only）PPV",
+    "y_ppv_biased": "Yang 2025 Table 2（5 min，有偏训练+有偏测试，DL）PPV"
   }
 }

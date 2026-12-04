@@ -57,7 +57,12 @@ Files that are allowed to change, and why
   case-split model, which differs for the same reason.
 * ``results/phase3_frozen.json``: it carries a ``frozen_at`` timestamp and the
   SHA-256 of the new model file.
-* ``demo/index.html``: its embedded ``data_version`` is that same timestamp.
+* ``models/gbt_main.json``: it records the SHA-256 of the refitted ``gbt_main.joblib``
+  (``source_sha256``). The exported trees, thresholds and preprocessing constants are
+  byte-identical; only that hash moves with the joblib. Found by the first full rerun
+  after ``export_model_js`` was added to the chain (2026-12-04).
+* ``demo/index.html``: its embedded ``data_version`` is that same timestamp, and its
+  embedded model carries that same ``source_sha256``.
 * ``data/data_dictionary.md``: its header states how many minutes the feature build
   took.
 * ``reports/phase*_checks.json`` and ``reports/fix_two_cases.json``: they carry
@@ -88,7 +93,7 @@ SUMMARY = REPO / "reports" / "run_all_summary.json"
 HOLD = REPO / "results" / "phase3_test_record.json.__hold__"
 NEW_RECORD_COPY = REPO / "reports" / "run_all_test_record.json"
 
-ALLOWED_EXACT = {"models/gbt_main.joblib", "models/gbt_case_split.joblib", "models/lr_map.joblib",
+ALLOWED_EXACT = {"models/gbt_main.joblib", "models/gbt_main.json", "models/gbt_case_split.joblib", "models/lr_map.joblib",
                  "results/phase3_frozen.json", "results/phase4/a_split_case.json", "demo/index.html",
                  "data/data_dictionary.md", "reports/fix_two_cases.json"}
 ALLOWED_RE = re.compile(r"^reports/phase\d+[a-z]?_checks\.json$|^results/[^/]+\.png$")
@@ -353,8 +358,10 @@ STEPS = [
     ("07_phase3_test (re-derive)", step_test_record),
     ("08a_phase4_audit", lambda: run_script("src/08a_phase4_audit.py") + (None,)),
     ("08b_phase4_audit", lambda: run_script("src/08b_phase4_audit.py") + (None,)),
+    ("export_model_js", lambda: run_script("src/export_model_js.py") + (None,)),
     ("09_demo_page", lambda: run_script("src/09_demo_page.py") + (None,)),
     ("11_zoom_figure", lambda: run_script("src/11_zoom_figure.py") + (None,)),
+    ("written_description", lambda: run_script("src/written_description.py") + (None,)),
     ("wrap-up", step_wrapup),
 ]
 

@@ -1,0 +1,14 @@
+{
+ "show_cases_have_map": true,
+ "dropdown_all_have_map": true,
+ "first_frame_has_trace": true,
+ "captions_ten": true,
+ "no_handwritten_numbers": true,
+ "video_props": true,
+ "audio_present": true,
+ "audio_aligned": true,
+ "deterministic": true,
+ "old_video_untouched": true,
+ "phase6_still_passes": true,
+ "page_size_ok": true
+}

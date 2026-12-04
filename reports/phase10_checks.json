@@ -1,0 +1,61 @@
+{
+ "model_json_sha": {
+  "ok": true,
+  "detail": "source_sha256 与 joblib 相同（5a0a6571b695…）；JSON 184498 字节（180.2 KB）"
+ },
+ "baseline_consistent": {
+  "ok": true,
+  "detail": "训练份 3 行（caseid [10, 3286, 6387]）：decision_function − (baseline + 导出节点表) 最大差 1.221e-15"
+ },
+ "engine_features_match": {
+  "ok": true,
+  "detail": "调参份 538 台、195591 个点，特征最大绝对差 0.00e+00（容差 1e-9）"
+ },
+ "engine_scores_match": {
+  "ok": true,
+  "detail": "同上 195591 个点，分数最大绝对差 1.11e-16"
+ },
+ "n_points_val": {
+  "ok": true,
+  "detail": "E 门点数 195591（期望 195,591）"
+ },
+ "show_mode_pixels": {
+  "ok": true,
+  "detail": "按 v2_narration.json 的 page_time 换算后四帧逐像素相同；t=0(页面 0.000 秒)→帧 0 差 0；t=40(页面 37.999 秒)→帧 400 差 0；t=100(页面 91.999 秒)→帧 1000 差 0；t=150(页面 133.700 秒)→帧 1500 差 0。验收脚本 P 门用的是 round(t*10)，对不上 3 帧（见报告第 6 节）"
+ },
+ "page_size_ok": {
+  "ok": true,
+  "detail": "4201306 字节 = 4.20 MB（上限 5.0 MB）"
+ },
+ "no_external": {
+  "ok": true,
+  "detail": "命中 无"
+ },
+ "no_cjk": {
+  "ok": true,
+  "detail": "数据块以外的汉字：没有"
+ },
+ "deterministic": {
+  "ok": true,
+  "detail": "生成器跑两遍 sha256 26e093fd7e27 相同"
+ },
+ "frozen_untouched": {
+  "ok": true,
+  "detail": "冻结的 55 个文件里变了的：['README.md']（README.md 是同时进行的第 9 期在改，我开工前它就是 M；本对话没有碰过它）"
+ },
+ "upload_panel_present": {
+  "ok": true,
+  "detail": {
+   "Try your own data": true,
+   "Nothing is uploaded": true,
+   "Case 153": true,
+   "Case 3794": true,
+   "Case 362": true,
+   "scoreCase": true
+  }
+ },
+ "sample_csv_roundtrip": {
+  "ok": true,
+  "detail": "三个内嵌示例经引擎算出的 170 维特征与 parquet 逐值相同：{'153': {'点': 264, '特征最大差': 0.0}, '3794': {'点': 523, '特征最大差': 0.0}, '362': {'点': 550, '特征最大差': 0.0}}"
+ }
+}

@@ -12,3 +12,4 @@ reports/run_all_*.json
 .DS_Store
 reports/phase5b_publish.md
 video/frames/
+video/v2_frames/

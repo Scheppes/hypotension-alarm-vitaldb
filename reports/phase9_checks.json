@@ -1,0 +1,104 @@
+{
+ "no_abstract_only_claims": true,
+ "no_auc_claim": true,
+ "h2_unchanged": true,
+ "yang_numbers_sourced": true,
+ "rule_map_75_from_sweep": true,
+ "refs_present": true,
+ "figure_present": true,
+ "readme_demo_updated": true,
+ "readme_layout_updated": true,
+ "page_untouched": true,
+ "devpost_fixed": true,
+ "phase6_w_gates_pass": true,
+ "_detail": {
+  "no_abstract_only_claims": {
+   "剩的": []
+  },
+  "no_auc_claim": {
+   "AUC 句在 README": false
+  },
+  "h2_unchanged": {
+   "实际": [
+    "The problem, and who has it",
+    "Method",
+    "Evaluation",
+    "Who benefits, and who could be harmed",
+    "Limitations",
+    "What we would do with another month"
+   ]
+  },
+  "yang_numbers_sourced": {
+   "缺出处的": [],
+   "出处": {
+    "18.1": "Yang 2025 Table 2（5 min，无偏训练+无偏测试，DL）alarms per hour",
+    "28.2": "Yang 2025 Table 2（5 min，无偏训练+无偏测试，MAP-only）alarms per hour",
+    "0.068": "Yang 2025 Table 2（同上，DL）PPV",
+    "0.054": "Yang 2025 Table 2（同上，MAP-only）PPV",
+    "0.937": "Yang 2025 Table 2（5 min，有偏训练+有偏测试，DL）PPV",
+    "3,091": "Yang 2025 Results「Subjects and dataset」：3091 cases analysed"
+   }
+  },
+  "rule_map_75_from_sweep": {
+   "缺的": [],
+   "出处": {
+    "r_alarms_75": "phase2_sweep_val.parquet rule_map fixed MAP<75 false_alarms_per_hour",
+    "r_ppv_75": "phase2_sweep_val.parquet rule_map fixed MAP<75 true_per_100_alarms",
+    "r_det_75": "phase2_sweep_val.parquet rule_map fixed MAP<75 detection_rate"
+   }
+  },
+  "refs_present": {
+   "条数": 9,
+   "年份齐": true,
+   "标注齐": true,
+   "1/2/8 有 doi/PMID": true
+  },
+  "figure_present": {
+   "图句在": true,
+   "png 在": true
+  },
+  "readme_demo_updated": {
+   "五个要素齐": true,
+   "旧句残留": []
+  },
+  "readme_layout_updated": {
+   "三行齐": true,
+   "两平台同行": false
+  },
+  "page_untouched": {
+   "demo/index.html": {
+    "sha256_12": "d1a632fc243d",
+    "mtime": "2026-12-03 17:58:52",
+    "mtime_早于本期开工": true
+   },
+   "src/09_demo_page.py": {
+    "sha256_12": "31087415b24c",
+    "mtime": "2026-12-03 17:58:42",
+    "mtime_早于本期开工": true
+   },
+   "video/demo_v2.mp4": {
+    "sha256_12": "92b9f0858b77",
+    "mtime": "2026-12-03 18:18:46",
+    "mtime_早于本期开工": true
+   }
+  },
+  "devpost_fixed": {
+   "full text was read": true,
+   "only the published abstract": false
+  },
+  "phase6_w_gates_pass": {
+   "必须过的门里没过的": [],
+   "第 6 期原样跑没过的门": [
+    "5A",
+    "V2",
+    "W2"
+   ],
+   "W2 原样跑时报的「长得像」": [
+    "17",
+    "9"
+   ],
+   "正文（References 之前）W2 主结果对不上的": [],
+   "正文 W2「长得像」": []
+  }
+ }
+}

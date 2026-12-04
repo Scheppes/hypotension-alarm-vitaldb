@@ -1,0 +1,112 @@
+[
+  {
+    "id": "T1",
+    "page_t0": 0,
+    "page_t1": 14,
+    "video_start": 0.0,
+    "start": 0.3,
+    "duration": 15.247,
+    "rate": 0,
+    "hold": 1.9,
+    "text": "This is a patient's arterial pressure during surgery, replayed second by second. Every 30 seconds an alarm reads the last 10 minutes and asks: will mean arterial pressure fall below 65 mmHg in the next 5 minutes?"
+  },
+  {
+    "id": "T2",
+    "page_t0": 14,
+    "page_t1": 26,
+    "video_start": 15.9,
+    "start": 16.2,
+    "duration": 8.873,
+    "rate": 0,
+    "hold": 0.0,
+    "text": "Case 153: the risk score crosses its threshold and the alarm fires. Watch the pressure trace on the left."
+  },
+  {
+    "id": "T3",
+    "page_t0": 26,
+    "page_t1": 38,
+    "video_start": 27.9,
+    "start": 28.2,
+    "duration": 12.733,
+    "rate": 0,
+    "hold": 1.4,
+    "text": "It was right: blood pressure fell 3 minutes 21 seconds later. A true alert. Whole surgery: 1 true alert(s), 0 false alarm(s)."
+  },
+  {
+    "id": "T4",
+    "page_t0": 38,
+    "page_t1": 50,
+    "video_start": 41.3,
+    "start": 41.6,
+    "duration": 8.508,
+    "rate": 0,
+    "hold": 0.0,
+    "text": "Case 3794: the alarm fires again. Does hypotension start within 5 minutes?"
+  },
+  {
+    "id": "T5",
+    "page_t0": 50,
+    "page_t1": 60,
+    "video_start": 53.3,
+    "start": 53.6,
+    "duration": 10.188,
+    "rate": 0,
+    "hold": 0.8,
+    "text": "No. A false alarm: the cost side of the ledger. At 2 false alarms per hour, this 4.8-hour surgery is allowed 9.5."
+  },
+  {
+    "id": "T6",
+    "page_t0": 60,
+    "page_t1": 72,
+    "video_start": 64.1,
+    "start": 64.4,
+    "duration": 13.498,
+    "rate": 0,
+    "hold": 2.1,
+    "text": "Case 362: blood pressure is about to fall. The score rises, but no alarm fires in time. This event was missed. 1 of 4 events caught in this surgery."
+  },
+  {
+    "id": "T7",
+    "page_t0": 72,
+    "page_t1": 92,
+    "video_start": 78.2,
+    "start": 78.5,
+    "duration": 23.1,
+    "rate": 0,
+    "hold": 3.8,
+    "text": "Held-out test set, evaluated once at frozen thresholds. At 0.5 false alarms per hour: 37.0% of events detected, versus 19.4% for the best of three simple comparators. At 2 per hour the difference is within chance: 44.1% versus 43.2%."
+  },
+  {
+    "id": "T8",
+    "page_t0": 92,
+    "page_t1": 116,
+    "video_start": 102.0,
+    "start": 102.3,
+    "duration": 29.694,
+    "rate": 0,
+    "hold": 6.3,
+    "text": "Where it fails. 533 held-out surgeries, every dot one surgery. 569 of 2196 events cannot be caught under our rules: 184 start before minute 10, 248 have no usable judgement time in the 5 minutes before onset, 137 fall into the silence after a previous alarm. These are limits of our schedule, not of the data."
+  },
+  {
+    "id": "T9",
+    "page_t0": 116,
+    "page_t1": 138,
+    "video_start": 132.3,
+    "start": 132.6,
+    "duration": 20.931,
+    "rate": 0,
+    "hold": 0.0,
+    "text": "The alarm is not better than a simple threshold at 2 false alarms per hour or above. Its value is at the low-budget end, where it detects 37.0% against 19.4%. 533 surgeries from one hospital; children were not excluded. Not a medical device."
+  },
+  {
+    "id": "T10",
+    "page_t0": 138,
+    "page_t1": 155,
+    "video_start": 154.3,
+    "start": 154.6,
+    "duration": 15.892,
+    "rate": 0,
+    "hold": 0.0,
+    "text": "Independent reimplementation and extension of Yang et al., Br J Anaesth 2025. Data: VitalDB, CC BY 4.0. Code and text written with AI assistance; see the README."
+  }
+]

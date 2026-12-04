@@ -6,9 +6,11 @@ This repository contains an alarm that watches arterial blood pressure during su
 
 The alarm is deliberately simple to describe: every 30 seconds from the tenth minute of an operation it looks at the preceding 10 minutes of routinely recorded vital signs and returns a risk score, and it fires when that score crosses a fixed threshold.
 
-Independent reimplementation and extension of Yang HL et al., Br J Anaesth 2025;135(3):571-581 (PMID 40404499). We read only the published abstract; the full text and code were not consulted.
+Independent reimplementation and extension of Yang HL et al., Br J Anaesth 2025;135(3):571-581 (PMID 40404499). We read the full text; the authors' code was not run. That study asked how selection bias inflates the reported performance of a hypotension predictor; we take its unbiased evaluation as the starting point and report detection at a fixed false-alarm budget.
 
 The alarm reads the last 10 minutes of vital signs and scores the risk that mean arterial pressure falls below 65 mmHg for at least 60 s within the next 5 minutes.
+
+The study this reimplements (Yang et al., Br J Anaesth 2025) asked how selection bias inflates reported performance; we take its unbiased evaluation as the starting point and report detection at a fixed false-alarm budget. The MAP threshold rule is the comparator both studies share. The demo page runs this same model, exported to JSON, in the browser.
 
 The point of the project is not a bigger area under the curve. It is a question that matters at the bedside: at a fixed, pre-declared rate of false alarms, how many real hypotensive events does the alarm catch, and how early? Three simple comparators (a blood-pressure rule, a trend rule, and a logistic regression on blood pressure only) are held to the same budget, so the main model has to earn its complexity.
 
@@ -31,7 +33,9 @@ At the pre-specified main comparison point (2 false alarms per hour) the main mo
 
 Two things are worth reading carefully in that table. First, the budget is an upper bound, not a promise: at about one false alarm per hour the model catches 44.22% of events while the best comparator catches 37.98%. Second, the gain shrinks as the budget grows, and at 4 and 6 per hour all four curves sit on a plateau - the frozen thresholds do not spend the extra budget, so the comparison there is not informative.
 
-An interactive demo of three real surgeries is in demo/index.html: clone or download the repository and open the file directly in a browser (add ?mode=show to the address for a 110-second guided playback); on github.com use the Raw button.
+Figure: results/fig_phase3_test_main_zoom.png (detection vs false alarms per hour on the held-out test split, one point per false-alarm budget; dashed line = theoretical upper bound, star = current practice).
+
+An interactive demo is in demo/index.html and online at https://scheppes.github.io/hypotension-alarm-vitaldb/demo/: replay any of 21 validation-split surgeries with four models and six false-alarm budgets, and open "Where it fails" to see, for every one of the 533 held-out surgeries, which events were caught and why each missed event could not be caught under our rules. Add ?mode=show to the address for a 155-second guided playback. A narrated recording of that playback is in video/demo_v2.mp4 (171 s). The page also carries the trained model itself: models/gbt_main.json (300 trees, 180 KB) and a dependency-free JavaScript engine (src/demo_engine.js) that recomputes the 170 model inputs from a raw one-second CSV and scores it in the browser, so under "Try your own data" a visitor can drop in any VitalDB-format file (three examples are embedded for download) and watch the alarm run on it. Nothing is uploaded. The engine was checked against the Python pipeline on all 195,591 validation-split decision times: the 170 inputs agree to the bit and the scores to 1.1e-16.
 
 ## Evaluation protocol
 
@@ -40,8 +44,6 @@ Patients (not cases) were split 70 / 15 / 15 into train, validation and held-out
 Thresholds and the model configuration were chosen on the validation split and frozen before the held-out test split was evaluated. The held-out test split was evaluated once, at the frozen thresholds; the cost curves were drawn on the validation split and the test split is a single-point confirmation.
 
 The primary metric is the share of hypotension events detected at a fixed false-alarm budget; an alarm counts as true only if hypotension starts within 5 minutes, and each alarm silences the following 10 minutes.
-
-AUC is reported in the results folder only.
 
 A few details behind those sentences. An event is mean arterial pressure below 65 mmHg lasting at least 60 seconds. A judgement is made every 30 seconds, starting at minute 10, only when the preceding 10 minutes contain at least 300 seconds of valid blood pressure and the pressure at that moment is not already below 65 mmHg - the alarm is not allowed to claim credit for an event that has already started. Confidence intervals come from 1,000 bootstrap resamples of patients, not of rows. Six false-alarm budgets were fixed in advance (0.25 to 6 per hour); at each budget the threshold is the one that catches the most events within that budget, ties going to fewer false alarms and then to the higher threshold.
 
@@ -71,7 +73,8 @@ Set up a fresh environment and run everything with one command:
 
 ```
 python -m venv .venv
-.venv\Scripts\activate        (Windows)   or:   source .venv/bin/activate   (macOS / Linux)
+.venv\Scripts\activate            (Windows)
+source .venv/bin/activate         (macOS / Linux)
 python -m pip install -r requirements.txt
 python run_all.py --check
 python run_all.py
@@ -79,7 +82,7 @@ python run_all.py
 
 `--check` only looks: it verifies the Python and package versions, counts the raw CSV files and reports free disk space. The full run downloads what is missing (existing files are skipped), rebuilds every table and figure, and compares the feature-table fingerprint and the held-out record with the shipped ones.
 
-After the download the computation takes about 11 minutes on the machine that produced the reported numbers.
+After the download the computation is 18 steps. Two full reruns on the same 16-GB laptop took 9 minutes with 3 GB of memory free and 41 minutes with 1.5 GB free (the gradient-boosting steps page out below about 2.5 GB); close other programs first. The latest full rerun (2026-12-04) is archived in reports/phase5b_repro/run_all_summary.json.
 
 Every shipped table is regenerated and must stay byte-identical; the held-out numbers are re-derived and must match the shipped record.
 
@@ -109,15 +112,25 @@ Every script is listed; paths are relative to the repository root.
 | `src/11_zoom_figure.py` | redraws the main figure with the x axis limited to 0-1.2 | results/phase3_curve_test.csv, results/phase3_oracle_fixed_test.json | results/fig_phase3_test_main_zoom.png |
 | `src/features_fingerprint.py` | fingerprints the feature table column by column | data/features.parquet | data/features_fingerprint.json |
 | `demo/index.html` | the offline demo (one file, no external resources) | nothing | nothing |
+| `models/gbt_main.joblib` | the trained main model and its preprocessing constants (medians, indicator columns, one-hot categories, column order) | src/07_phase3_train.py | nothing |
+| `models/lr_map.joblib` | the trained blood-pressure-only logistic regression used for the external check | src/07_phase3_train.py | nothing |
+| `models/gbt_case_split.joblib` | the same architecture trained on the by-surgery split (robustness check) | src/08a_phase4_audit.py | nothing |
+| `src/export_model_js.py` | exports the trained model to JSON (six numbers per node, baseline, preprocessing constants) | models/gbt_main.joblib | models/gbt_main.json |
+| `models/gbt_main.json` | the exported model read by the demo page (300 trees, 4,500 nodes) | nothing | nothing |
+| `src/demo_engine.js` | dependency-free JavaScript: feature rules of 02_build_features.py and preprocessing of 07_phase3_train.py, then tree traversal; verified against Python on 195,591 decision times | nothing | embedded in demo/index.html |
 | `data/features_fingerprint.json` | the fingerprint the pipeline checks itself against | nothing | nothing |
 | `LICENSE` | MIT license for the code | nothing | nothing |
+| `src/make_video.py`, `src/make_natural.py` | the first (110 s) and second (155 s, Phase 6) demo videos; kept because the Phase 6 acceptance script reads their outputs | video/frames/, video/narration* | video/demo.mp4, video/demo_voiced.mp4 |
+| `src/make_video_v2.py` | builds the narrated demo video from the show-mode frames; SAPI narration, Windows Media Foundation muxing | demo/index.html, video/v2_frames/ | video/demo_v2.mp4 |
+| `video/demo_v2.mp4` | the narrated demo, 171 s, 1920x1080, 10 fps, H.264 + AAC | nothing | nothing |
+| `src/written_description.py` | generates WRITTEN_DESCRIPTION.md from the frozen result files; the source of every number is written to reports/phase6_checks.json | results/, data/ | WRITTEN_DESCRIPTION.md |
 
 ## Attribution
 
 | Item | What it is | License |
 |---|---|---|
 | VitalDB | The dataset: 3,724 surgical cases with high-fidelity vital signs, from Seoul National University Hospital | CC BY 4.0 |
-| Yang HL et al., Br J Anaesth 2025;135(3):571-581 (PMID 40404499) | The study this project reimplements and extends | not applicable |
+| Yang HL et al., Br J Anaesth 2025;135(3):571-581 (PMID 40404499) | The study this project reimplements and extends; full text read, code not run | not applicable |
 | Lee HC, Park Y, Yoon SB, Yang SM, Park D, Jung CW. Sci Data 2022;9:279 | The dataset paper | not applicable |
 | scikit-learn | Software: gradient-boosted trees, logistic regression, metrics | BSD 3-Clause |
 | pandas | Software: tables and CSV input/output | BSD 3-Clause |
@@ -138,6 +151,6 @@ AI disclosure: the code in this repository and the text of this README were writ
 
 Code: MIT License (see LICENSE).
 
-The raw VitalDB recordings are not redistributed (download them with src/00_fetch_vitaldb.py); small derived files are included under the same CC BY 4.0 license: data/cases_table.csv, data/events.parquet and the three blood-pressure traces embedded in demo/index.html.
+The raw VitalDB recordings are not redistributed (download them with src/00_fetch_vitaldb.py); small derived files are included under the same CC BY 4.0 license: data/cases_table.csv, data/events.parquet, the blood-pressure traces of the replayed surgeries embedded in demo/index.html, and the three one-second sample recordings embedded in the same file for the upload panel.
 
 Sole author: Wang Tao (Shenzhen University).

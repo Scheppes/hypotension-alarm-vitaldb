@@ -1,0 +1,14 @@
+{
+ "n_cases_30": true,
+ "three_by_ten": true,
+ "first_of_each_matches_5a": true,
+ "unalertable_sums": true,
+ "per_case_rows_533": true,
+ "events_le_undetected": true,
+ "size_bytes": 2297224,
+ "size_ok": true,
+ "deterministic": true,
+ "no_external": true,
+ "no_cjk": true,
+ "show_mode_unchanged": true
+}
