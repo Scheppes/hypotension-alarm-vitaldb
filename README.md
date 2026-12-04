@@ -129,7 +129,7 @@ Every script is listed; paths are relative to the repository root.
 
 | Item | What it is | License |
 |---|---|---|
-| VitalDB | The dataset: 3,724 surgical cases with high-fidelity vital signs, from Seoul National University Hospital | CC BY 4.0 |
+| VitalDB | The dataset: 3,724 surgical cases from 3,579 patients with high-fidelity vital signs, from Seoul National University Hospital; the 3,508 cases (3,376 patients) that passed quality control are the cohort used in this study | CC BY 4.0 |
 | Yang HL et al., Br J Anaesth 2025;135(3):571-581 (PMID 40404499) | The study this project reimplements and extends; full text read, code not run | not applicable |
 | Lee HC, Park Y, Yoon SB, Yang SM, Park D, Jung CW. Sci Data 2022;9:279 | The dataset paper | not applicable |
 | scikit-learn | Software: gradient-boosted trees, logistic regression, metrics | BSD 3-Clause |
