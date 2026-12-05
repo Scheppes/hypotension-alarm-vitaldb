@@ -36,7 +36,7 @@ Main result. Table 1 gives the test-set result. The best-comparator column is th
 
 ![Figure 1. Detection at a fixed false-alarm budget on the held-out test split: one curve per rule, each circle one of the six pre-specified budgets, thresholds frozen on the validation split. Dashed line: theoretical upper bound (74.09%). Star: current practice.](results/fig_phase3_test_main_zoom.png)
 
-Table 1. Detection on the held-out test set at six false-alarm budgets. Intervals are 95% bootstrap intervals over patients.
+Table 1. Detection on the held-out test set at six false-alarm budgets. "True alarms per 100" is the share of the model's own alarms that were true - the positive predictive value, times 100. Intervals are 95% bootstrap intervals over patients.
 
 | False-alarm budget (per hour) | Main model detected (%) | Actual false alarms per hour | True alarms per 100 | Best comparator detected (%) | Gain (percentage points) | 95% interval for the gain |
 |---|---|---|---|---|---|---|
