@@ -1,5 +1,7 @@
 # Written description
 
+Every operating room has a blood-pressure alarm, and many teams have learned to ignore it. We asked what it would take to build one worth trusting, and we published the result we got — including the part where the answer was no.
+
 **Summary.** Intraoperative hypotension is common and harmful, and today's threshold alarms are noisy and late. We built and evaluated an alarm that reads ten minutes of vital signs and predicts mean arterial pressure below 65 mmHg within the next five minutes. A gradient-boosted model and three simple comparators were trained on VitalDB, split by patient, and evaluated once on a held-out test set at thresholds frozen on a validation set. At low false-alarm budgets the model detects more events than any comparator; at the pre-specified budget of two false alarms per hour it does not separate from the best simple rule. We report the full cost curve, the failure modes, and an external check on another hospital database.
 
 ## The problem, and who has it
@@ -70,6 +72,12 @@ External check. As an external check we replayed the same pipeline (judgement ti
 ## Who benefits, and who could be harmed
 
 Who benefits. Anaesthesiologists and operating-room teams would get fewer false alarms at the same detection rate [7], and more warning before a pressure fall, if the low-budget operating point held up in a real department. Researchers get a fully specified evaluation harness: the cost curve, the frozen thresholds, the unalertable-event accounting and the code are public, and the same harness can be applied to another model or another database without rewriting the metric. The demo page replays any of 21 validation-split surgeries and shows, for every one of the 533 held-out surgeries, how many events were caught and why each missed event could not be caught under our rules. It also carries the trained model itself, exported to JSON and re-implemented in dependency-free JavaScript, so a visitor can drop in a VitalDB-format recording of their own and watch the alarm run on it in the browser; nothing is uploaded. That JavaScript engine reproduces the Python pipeline on all 195,591 validation-split decision times, the inputs to the last bit and the scores to within 1e-15.
+
+![Figure 2. The replay page on Case 153: the pressure trace, the risk score above its threshold, and the alarm ledger recording a true alert fired 3 minutes 21 seconds before the event.](https://raw.githubusercontent.com/Scheppes/hypotension-alarm-vitaldb/main/docs/screenshots/demo_select.png)
+
+![Figure 3. The failure browser: for each of the 533 held-out surgeries, how many events were caught and why each missed event could not be caught under our rules.](https://raw.githubusercontent.com/Scheppes/hypotension-alarm-vitaldb/main/docs/screenshots/demo_failures.png)
+
+![Figure 4. The trained model in the browser: drop in a VitalDB-format recording and the exported JavaScript runs the alarm locally; nothing is uploaded.](https://raw.githubusercontent.com/Scheppes/hypotension-alarm-vitaldb/main/docs/screenshots/demo_upload.png)
 
 Who could be harmed. The obvious risk is over-trust. This is a research demo, not a medical device. It was developed and evaluated on one hospital's data, it has not been tested prospectively, and it has no regulatory clearance. A clinician who treats the score as a decision support tool could stop watching the blood pressure trend itself, which would be worse than the current alarm. The model is also not better than a simple MAP threshold at budgets of two alarms per hour and above, so deploying it at a high budget would add complexity without adding detection. Finally, children were not excluded (27 training, 8 validation and 5 test surgeries were under eighteen), and specific surgery types and small subgroups were not separately validated; a model that works on average can still fail a group that is not represented in the evaluation.
 
