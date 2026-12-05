@@ -4,13 +4,11 @@ This repository contains an alarm that watches arterial blood pressure during su
 
 ## What this is
 
-The alarm is deliberately simple to describe: every 30 seconds from the tenth minute of an operation it looks at the preceding 10 minutes of routinely recorded vital signs and returns a risk score, and it fires when that score crosses a fixed threshold.
+The alarm is deliberately simple to describe: every 30 seconds from the tenth minute of an operation it looks at the preceding 10 minutes of routinely recorded vital signs, returns a risk score for mean arterial pressure falling below 65 mmHg for at least 60 s within the next 5 minutes, and fires when that score crosses a fixed threshold.
 
 Independent reimplementation and extension of Yang HL et al., Br J Anaesth 2025;135(3):571-581 (PMID 40404499). We read the full text; the authors' code was not run. That study asked how selection bias inflates the reported performance of a hypotension predictor; we take its unbiased evaluation as the starting point and report detection at a fixed false-alarm budget.
 
-The alarm reads the last 10 minutes of vital signs and scores the risk that mean arterial pressure falls below 65 mmHg for at least 60 s within the next 5 minutes.
-
-The study this reimplements (Yang et al., Br J Anaesth 2025) asked how selection bias inflates reported performance; we take its unbiased evaluation as the starting point and report detection at a fixed false-alarm budget. The MAP threshold rule is the comparator both studies share. The demo page runs this same model, exported to JSON, in the browser.
+The MAP threshold rule is the comparator both studies share, and the demo page runs this same model, exported to JSON, in the browser.
 
 The point of the project is not a bigger area under the curve. It is a question that matters at the bedside: at a fixed, pre-declared rate of false alarms, how many real hypotensive events does the alarm catch, and how early? Three simple comparators (a blood-pressure rule, a trend rule, and a logistic regression on blood pressure only) are held to the same budget, so the main model has to earn its complexity.
 
@@ -28,6 +26,8 @@ The table below is the held-out test split, evaluated once at thresholds frozen 
 | 6 | 1.042 | 44.13 | 42.71 | +1.41 (−0.30 to +2.97) |
 
 Held-out test split (533 surgeries, 2196 events), fixed-type alarms, evaluated once at frozen thresholds. "Best of three comparators" is the maximum of the three comparators at each budget.
+
+Every number in that table can be read straight from two shipped files, without downloading data or running the pipeline: `results/phase3_curve_test.csv` (column `detection_rate`, and `false_alarms_per_hour` for the actual column) and `results/phase3_bootstrap_test.csv` (rows `gain_vs_envelope`). `results/phase3_test_record.json` holds the cohort sizes and the seeds.
 
 At the pre-specified main comparison point (2 false alarms per hour) the main model and the best simple comparator could not be told apart: 44.13% versus 43.17% of hypotension events detected (difference +0.96 percentage points, 95% CI −0.62 to +2.48). At lower false-alarm budgets the main model detected more events (0.5 per hour: 36.98% versus 19.40%).
 
@@ -103,6 +103,10 @@ Every shipped table is regenerated and must stay byte-identical; the held-out nu
 
 Run `run_all.py` only in a temporary clone of the repository, never in the folder where the results were produced. It refuses to start unless it is inside a clean git working tree, because the pipeline overwrites the shipped tables; a fresh `git clone` gives it exactly the state it expects.
 
+### Version tags
+
+The fifteen tags named `check-rN-before` and `check-rN-after` are acceptance snapshots: `-before` is the tree just before a revision, `-after` is the same tree once that revision had passed its acceptance script. They are the audit trail of the build, not releases, and `main` is always the submitted state.
+
 ## Repository layout
 
 Every script is listed; paths are relative to the repository root.
@@ -135,9 +139,9 @@ Every script is listed; paths are relative to the repository root.
 | `src/demo_engine.js` | dependency-free JavaScript: feature rules of 02_build_features.py and preprocessing of 07_phase3_train.py, then tree traversal; verified against Python on 195,591 decision times | nothing | embedded in demo/index.html |
 | `data/features_fingerprint.json` | the fingerprint the pipeline checks itself against | nothing | nothing |
 | `LICENSE` | MIT license for the code | nothing | nothing |
-| `src/make_video.py`, `src/make_natural.py` | the first (110 s) and second (155 s, Phase 6) demo videos; kept because the Phase 6 acceptance script reads their outputs | video/frames/, video/narration* | video/demo.mp4, video/demo_voiced.mp4 |
+| `src/make_video.py`, `src/make_natural.py` | the first (110 s) and second (155 s, Phase 6) demo videos; kept because the Phase 6 acceptance script reads their outputs | video/frames/, video/narration* | video/demo.mp4, video/demo_voiced.mp4, video/demo_natural.mp4 |
 | `src/make_video_v2.py` | builds the narrated demo video from the show-mode frames; SAPI narration, Windows Media Foundation muxing | demo/index.html, video/v2_frames/ | video/demo_v2.mp4 |
-| `video/demo_v2.mp4` | the narrated demo, 171 s, 1920x1080, 10 fps, H.264 + AAC | nothing | nothing |
+| `video/demo_v2.mp4` | the submitted video: the narrated demo, 171 s, 1920x1080, 10 fps, H.264 + AAC | nothing | nothing |
 | `src/written_description.py` | generates WRITTEN_DESCRIPTION.md from the frozen result files; the source of every number is written to reports/phase6_checks.json | results/, data/ | WRITTEN_DESCRIPTION.md |
 | `src/12_mover_decode.py` | decodes the MOVER waveform package into one 1 Hz series per patient (optional; needs the 404 GB package and an account) | MOVER tar.gz or extracted XML | <cache>/<case>.npz, <cache>/manifest.json |
 | `src/12_mover_external.py` | replays the frozen comparator on MOVER; not part of run_all.py because it needs the external data | <cache>/<case>.npz, models/lr_map.joblib, results/phase2_curve_val.csv | results/mover_external.json |
