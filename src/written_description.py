@@ -431,6 +431,12 @@ Third, we would run a silent prospective study in one operating room: the alarm 
 9. Chen R, Warburton A, Katz D, Burnett GW. Comparative epidemiology of intraoperative hypotension and hypoxemia across three large retrospective cohorts. Anaesth Crit Care Pain Med 2026:101913. doi:10.1016/j.accpm.2026.101913. PMID 42772411. (PMC paragraph read)
 10. Walsh M, Devereaux PJ, Garg AX, Kurz A, Turan A, Rodseth RN, Cywinski J, Thabane L, Sessler DI. Relationship between intraoperative mean arterial pressure and clinical outcomes after noncardiac surgery: toward an empirical definition of hypotension. Anesthesiology 2013;119(3):507-15. doi:10.1097/ALN.0b013e3182a10e26. PMID 23835589. (abstract read)
 11. Sun LY, Wijeysundera DN, Tait GA, Beattie WS. Association of intraoperative hypotension with acute kidney injury after elective noncardiac surgery. Anesthesiology 2015;123(3):515-23. doi:10.1097/ALN.0000000000000765. PMID 26181335. (abstract read)
+
+**Attribution.** Data: VitalDB (Lee HC et al., Sci Data 2022;9:279), CC BY 4.0; the recordings are downloaded, not redistributed. External check: MOVER (Samad M et al., JAMIA Open 2023;6(4):ooad084), used under its own data-use agreement and not redistributed. Software: scikit-learn, pandas, numpy, pyarrow, matplotlib, joblib. The study reimplemented: Yang HL et al., Br J Anaesth 2025;135(3):571-581; full text read, code not run. The complete attribution table, with licenses, is in the repository README.
+
+**AI disclosure.** The code and this text were written with the assistance of AI coding assistants (WorkBuddy); every number is produced by the scripts in this repository and can be regenerated with run_all.py.
+
+Sole author: Wang Tao, Shenzhen University.
 """
 
 
