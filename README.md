@@ -139,8 +139,8 @@ Every script is listed; paths are relative to the repository root.
 | `src/demo_engine.js` | dependency-free JavaScript: feature rules of 02_build_features.py and preprocessing of 07_phase3_train.py, then tree traversal; verified against Python on 195,591 decision times | nothing | embedded in demo/index.html |
 | `data/features_fingerprint.json` | the fingerprint the pipeline checks itself against | nothing | nothing |
 | `LICENSE` | MIT license for the code | nothing | nothing |
-| `src/make_video.py`, `src/make_natural.py` | the first (110 s) and second (155 s, Phase 6) demo videos; kept because the Phase 6 acceptance script reads their outputs | video/frames/, video/narration* | video/demo.mp4, video/demo_voiced.mp4, video/demo_natural.mp4 |
-| `src/make_video_v2.py` | builds the narrated demo video from the show-mode frames; SAPI narration, Windows Media Foundation muxing | demo/index.html, video/v2_frames/ | video/demo_v2.mp4 |
+| `src/make_video.py`, `src/make_natural.py` | the first (110 s) and second (155 s, Phase 6) demo videos; kept because the Phase 6 acceptance script reads their outputs | video/frames/, video/narration* | video/demo.mp4, video/demo_voiced.mp4, video/demo_natural.mp4, video/narration.json, video/narration.wav, video/narration_natural.json, video/narration_natural.wav |
+| `src/make_video_v2.py` | builds the narrated demo video from the show-mode frames; SAPI narration, Windows Media Foundation muxing | demo/index.html, video/v2_frames/ | video/demo_v2.mp4, video/v2_narration.json, video/v2_narration.wav |
 | `video/demo_v2.mp4` | the submitted video: the narrated demo, 171 s, 1920x1080, 10 fps, H.264 + AAC | nothing | nothing |
 | `src/written_description.py` | generates WRITTEN_DESCRIPTION.md from the frozen result files; the source of every number is written to reports/phase6_checks.json | results/, data/ | WRITTEN_DESCRIPTION.md |
 | `src/12_mover_decode.py` | decodes the MOVER waveform package into one 1 Hz series per patient (optional; needs the 404 GB package and an account) | MOVER tar.gz or extracted XML | <cache>/<case>.npz, <cache>/manifest.json |
